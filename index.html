@@ -313,15 +313,6 @@ section:not(.dark):not(.cdown)>.wrap:not(.paper) p{color:var(--espresso)}
 .paper{background:#fffefa!important}
 
 
-/* ===== Accueil : branches fleuries du logo, au trait ===== */
-.hero{position:relative;overflow:hidden}
-.hero>.arch,.hero>.hero-txt{position:relative;z-index:1}
-.hsprig{position:absolute;z-index:0;pointer-events:none;width:clamp(120px,34vw,250px);opacity:.5;transition:opacity 2s ease .6s,transform 2.6s cubic-bezier(.2,.7,.2,1) .6s}
-.hsprig img{display:block;width:100%;height:auto}
-.hsprig.tr{top:64px;right:-10px}
-.hsprig.bl{bottom:-6px;left:-10px}
-.pre .hsprig{opacity:0}.pre .hsprig.tr{transform:translate(16px,-16px)}.pre .hsprig.bl{transform:translate(-16px,16px)}
-@media (min-width:960px){.hsprig{width:clamp(200px,18vw,300px)}.hsprig.tr{top:70px;right:2vw}.hsprig.bl{left:2vw;bottom:0}}
 </style>
 </head>
 <body>
@@ -350,8 +341,6 @@ section:not(.dark):not(.cdown)>.wrap:not(.paper) p{color:var(--espresso)}
 <nav class="topnav" id="topnav"><a class="brand" href="#top" aria-label="Accueil"><img src="img/logo-mariage-s.png" alt="" width="110" height="160"></a><div class="links"><a href="#histoire">Histoire</a><a href="#jourj">Programme</a><a href="#rsvp">Réponse</a></div></nav>
 <main id="top">
   <header class="hero">
-    <div class="hsprig tr" aria-hidden="true"><img src="img/fleur-1.png" alt=""></div>
-    <div class="hsprig bl" aria-hidden="true"><img src="img/fleur-2.png" alt=""></div>
     <div class="arch"><img src="img/couple-colonne.jpg" alt="Prunelle et Jean-Louis" width="1000" height="1499" fetchpriority="high"></div>
     <div class="hero-txt">
     <div class="label">Le mariage de</div>
