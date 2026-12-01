@@ -51,6 +51,7 @@
 </style>
 <title>Jean-Louis & Prunelle</title>
 <link rel="preload" as="image" href="media/ouverture-poster.jpg?v=3">
+<link rel="preload" as="image" href="img/logo-mariage.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Jost:wght@300;400;500&display=swap">
 <style>
@@ -96,6 +97,9 @@ button{font:inherit;cursor:pointer}
 .end .reveal{opacity:1;transform:translate(-50%,-50%)}
 .reveal .rb{font-family:var(--script);font-size:clamp(54px,15vw,96px);line-height:1;color:var(--espresso)}
 .reveal .rb .hrt{width:.55em;height:.55em}
+.reveal .rlogo{display:block;width:clamp(150px,44vw,230px);height:auto;margin:0 auto 6px;transform:scale(.94);transition:transform 1.8s cubic-bezier(.2,.7,.2,1) .35s}
+.end .reveal .rlogo{transform:scale(1)}
+.end #skip{opacity:0;pointer-events:none;transition:opacity .4s}
 .reveal .rn{font-family:var(--script);font-style:italic;font-size:clamp(20px,5.4vw,30px);margin-top:10px}
 .reveal .rl{font-family:var(--sans);font-size:11px;letter-spacing:.34em;text-transform:uppercase;color:#9a8466;margin-top:14px}
 .gold{background:linear-gradient(120deg,#9c7a35 0%,#d9bc76 28%,#a8843c 50%,#ecd391 72%,#a07a32 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
@@ -297,7 +301,7 @@ section:not(.dark):not(.cdown)>.wrap:not(.paper) p{color:var(--espresso)}
   </div>
   <div class="veil"></div>
   <div class="reveal" aria-hidden="true">
-    <div class="rb">J<svg class="hrt" viewBox="0 0 24 22"><path d="M12 21s-9-5.6-9-12A5 5 0 0 1 12 6a5 5 0 0 1 9 3c0 6.4-9 12-9 12z"/></svg>P</div>
+    <img class="rlogo" src="img/logo-mariage.png" alt="Logo du mariage de Jean-Louis et Prunelle" width="618" height="900">
     <div class="rn gold">Jean-Louis &amp; Prunelle</div>
     <div class="rl">24 · 04 · 2027</div>
   </div>
