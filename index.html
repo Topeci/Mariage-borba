@@ -851,8 +851,8 @@ function enterSite(ok,fast){
   if(ended)return;ended=true;
   if(fast){intro.classList.add('gone');document.body.classList.remove('locked','pre');if(ok)startMusic();setTimeout(()=>intro.remove(),1300);return}
   // la lumière crème monte du fond de l'enveloppe, le monogramme apparaît, puis le site
-  intro.classList.add('end');if(ok)S.shimmer();
-  let left=false;const leave=()=>{if(left)return;left=true;intro.classList.add('gone');document.body.classList.remove('locked','pre');if(ok){S.bells();setTimeout(startMusic,2000)}setTimeout(()=>{try{ov.pause()}catch(_){}intro.remove()},1200)};
+  intro.classList.add('end');
+  let left=false;const leave=()=>{if(left)return;left=true;intro.classList.add('gone');document.body.classList.remove('locked','pre');if(ok)startMusic();setTimeout(()=>{try{ov.pause()}catch(_){}intro.remove()},1200)};
   const lt=setTimeout(leave,5400);
   setTimeout(()=>intro.addEventListener('click',()=>{clearTimeout(lt);leave()}),3200); // toucher la carte pour entrer
 }
@@ -905,7 +905,6 @@ $i('f').addEventListener('submit',async e=>{e.preventDefault();const btn=$i('sen
   try{const r=await fetch(API,{method:'POST',body:JSON.stringify({action:'rsvp',nom:v('nom'),presence:oui?'oui':'non',personnes,allergies:oui?v('allerg'):'',chanson:oui?v('song'):'',message:v('msg')})});
     const j=await r.json();if(!j.ok)throw new Error(j.error);
     $i('f').hidden=true;$i('done').hidden=false;$i('doneTxt').textContent=oui?'Votre réponse est bien enregistrée. Nous avons hâte de vous voir le 24 avril !':'Votre réponse est bien enregistrée. Vous nous manquerez.';
-    if(audio()){S.shimmer();S.bell(1047,ac.currentTime+.2,.06)}
     const rr=$i('done').getBoundingClientRect();celebrate(rr.left+rr.width/2,rr.top+20);
   }catch(err){$i('ferr').textContent="L'envoi n'a pas fonctionné. Vérifiez votre connexion et réessayez.";}
   finally{btn.disabled=false;btn.textContent='Envoyer ma réponse'}});
