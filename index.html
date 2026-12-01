@@ -400,6 +400,21 @@ section:not(.dark):not(.cdown)>.wrap:not(.paper) p{color:var(--espresso)}
 .arc-t text{font-size:7.8px!important;letter-spacing:.17em!important;fill:#5e4b39!important;font-weight:400}
 @media (max-height:700px){.hero-media{margin-bottom:14px!important}.hero-media .sub{margin-top:10px!important}}
 @media (min-width:960px){.arc-t text{font-size:6.2px!important}.hero-media{margin-bottom:0!important}}
+
+/* accueil : photo plus grande, thème à la largeur de la photo, prénoms sur une seule ligne */
+.hero{--aw:min(64vw,300px)}
+.hero .arch{width:var(--aw)!important}
+.arc-t{width:var(--aw)!important}
+.arc-t text{font-size:6.6px!important}
+.hero-media{width:var(--aw)}
+.hero-media .sub{font-size:calc(var(--aw)*.041)!important;letter-spacing:.16em!important;white-space:nowrap;max-width:100%}
+.hero h1.names{white-space:nowrap;margin:0!important;line-height:1.15}
+.hero h1.names .s,.hero h1.names .amp{display:inline!important;padding:0!important;margin:0!important}
+.hero h1.names .s{font-size:1em}
+.hero h1.names{font-size:clamp(34px,10.5vw,64px)}
+.hero h1.names .amp{font-size:.5em;vertical-align:.18em;margin:0 .08em!important}
+@media (max-height:700px){.hero{--aw:min(50vw,230px)}.arc-t{width:var(--aw)!important}.hero .arch{width:var(--aw)!important}}
+@media (min-width:960px){.hero{--aw:min(420px,33vw)}.arc-t text{font-size:5.4px!important}.hero h1.names{font-size:clamp(56px,5.6vw,92px)}}
 </style>
 </head>
 <body>
@@ -435,7 +450,7 @@ section:not(.dark):not(.cdown)>.wrap:not(.paper) p{color:var(--espresso)}
       <div class="sub">A Love Story from Abidjan</div>
     </div>
     <div class="hero-txt">
-    <h1><span class="s">Prunelle</span><span class="amp">&amp;</span><span class="s">Jean-Louis</span></h1>
+    <h1 class="names"><span class="fitl"><span class="s">Prunelle</span> <span class="amp">&amp;</span> <span class="s">Jean-Louis</span></span></h1>
     <div class="date">24 · 04 · 2027</div>
     <div class="place">Les Jardins de Joséphine, Évreux</div>
     <div class="btns"><a class="btn solid" href="#rsvp">Je réponds</a><a class="btn" id="cal" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="3" width="12" height="11" rx="1.5"/><path d="M2 6.5h12M5.5 1.5v3M10.5 1.5v3"/></svg>Agenda</a></div>
@@ -810,6 +825,12 @@ $i('ff').addEventListener('submit',async e=>{e.preventDefault();const q=$i('fnom
     if(w>avail&&w>0){rn.style.setProperty('font-size',(fs*avail/w*.97).toFixed(2)+'px','important')}}
   size();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(size);addEventListener('resize',size);
   document.addEventListener('animationstart',e=>{if(e.animationName==='cardOut')setTimeout(size,30)});})();
+
+/* ============ Accueil : les prénoms tiennent toujours sur une seule ligne ============ */
+(function(){const h=document.querySelector('.hero h1.names'),f=h&&h.querySelector('.fitl'),box=document.querySelector('.hero .hero-txt');if(!f)return;
+  function size(){h.style.fontSize='';const avail=Math.min(box.clientWidth,innerWidth-32);let fs=parseFloat(getComputedStyle(h).fontSize),w=f.getBoundingClientRect().width;
+    if(w>avail&&w>0)h.style.fontSize=(fs*avail/w*.97).toFixed(2)+'px'}
+  size();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(size);addEventListener('resize',size);})();
 </script>
 
 </body>
