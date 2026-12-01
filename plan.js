@@ -90,7 +90,7 @@
       s += `<rect x="${-w / 2}" y="${-h / 2}" width="${w}" height="${h}" fill="#fdfbf8" stroke="${C.edge}" stroke-width="1.4" stroke-dasharray="6 4"/>`;
     } else s += `<rect x="${-w / 2}" y="${-h / 2}" width="${w}" height="${h}" rx="6" fill="#fdfbf8" stroke="${C.edge}" stroke-width="1.4"/>`;
     const fs = def.bare ? Math.min(28, h * .6) : Math.max(10, Math.min(15, h * .32, w / Math.max(4, String(dc.label || def.label).length) * 1.6));
-    s += `<text y="${f1(fs * .35)}" text-anchor="middle" font-family="${def.bare ? "'Mrs Saint Delafield',cursive" : 'Jost,system-ui,sans-serif'}" font-size="${def.bare ? f1(fs * 1.4) : f1(fs)}" ${def.bare ? '' : 'letter-spacing="2"'} font-weight="500" fill="${C.ink}">${esc(def.bare ? (dc.label || def.label) : String(dc.label || def.label).toUpperCase())}</text>`;
+    s += `<text y="${f1(fs * .35)}" text-anchor="middle" font-family="${def.bare ? "'Snell Roundhand','Pinyon Script',cursive" : 'Jost,system-ui,sans-serif'}" font-size="${def.bare ? f1(fs * 1.4) : f1(fs)}" ${def.bare ? '' : 'letter-spacing="2"'} font-weight="500" fill="${C.ink}">${esc(def.bare ? (dc.label || def.label) : String(dc.label || def.label).toUpperCase())}</text>`;
     return s;
   }
   const defs = `<defs><pattern id="pd-checker" width="24" height="24" patternUnits="userSpaceOnUse"><rect width="24" height="24" fill="#f6efe4"/><rect width="12" height="12" fill="#e9dcc8"/><rect x="12" y="12" width="12" height="12" fill="#e9dcc8"/></pattern></defs>`;
