@@ -499,6 +499,11 @@ section:not(.dark):not(.cdown)>.wrap:not(.paper) p{color:var(--espresso)}
 
 #jourj h2{display:flex;align-items:baseline;justify-content:center;gap:.18em;flex-wrap:nowrap}
 #jourj h2 .jj{font-family:var(--lejour);font-style:normal;font-weight:400;font-size:clamp(46px,12.5vw,80px);line-height:1;color:#ede3c8;letter-spacing:0}
+
+/* ===== Programme : emojis à la place des points ===== */
+.step .dot.emo{width:34px;height:34px;border-radius:50%;background:#f6f1e4;box-shadow:0 0 0 1px rgba(237,227,200,.6);display:grid;place-items:center;font-size:18px;line-height:1;position:relative;z-index:1;opacity:.55;filter:saturate(.6);transition:opacity .4s,filter .4s,transform .4s,box-shadow .4s}
+.step.on .dot.emo{opacity:1;filter:none;transform:scale(1.08);background:#fdfbf6!important;box-shadow:0 0 0 1px #ede3c8,0 0 0 6px rgba(237,227,200,.18)!important}
+.step .dot.emo{background:#f6f1e4!important}
 </style>
 </head>
 <body>
@@ -567,7 +572,7 @@ section:not(.dark):not(.cdown)>.wrap:not(.paper) p{color:var(--espresso)}
             <div class="route" id="route">
         <div class="rail"><div class="rail-fill" id="railFill"></div></div>
         <div class="rose" id="rose"><img src="img/logo-mariage.png" alt="" width="618" height="900"></div>
-        <ol class="steps"><li class="step"><div class="tm">12h00</div><div class="dot"></div><div class="ev"><b>Cérémonie civile</b><span>Mairie du 16<sup>e</sup>, Paris</span></div></li><li class="step"><div class="tm">16h00</div><div class="dot"></div><div class="ev"><b>Cérémonie religieuse</b><span>À l'église · adresse communiquée prochainement</span></div></li><li class="step"><div class="tm">17h00</div><div class="dot"></div><div class="ev"><b>Vin d'honneur</b><span>Aux Jardins de Joséphine, Évreux, Normandie</span></div></li><li class="step"><div class="tm">19h00</div><div class="dot"></div><div class="ev"><b>Entrée des mariés</b><span>La soirée commence aux Jardins de Joséphine</span></div></li><li class="step"><div class="tm">19h45</div><div class="dot"></div><div class="ev"><b>Dîner</b><span>À table !</span></div></li><li class="step"><div class="tm">23h00</div><div class="dot"></div><div class="ev"><b>Découpe du gâteau</b><span>Un moment tout en douceur</span></div></li><li class="step"><div class="tm">23h30</div><div class="dot"></div><div class="ev"><b>Ouverture du bal</b><span>Puis on danse jusqu'au bout de la nuit</span></div></li></ol>
+        <ol class="steps"><li class="step"><div class="tm">12h00</div><div class="dot emo" aria-hidden="true">🏛️</div><div class="ev"><b>Cérémonie civile</b><span>Mairie du 16<sup>e</sup>, Paris</span></div></li><li class="step"><div class="tm">16h00</div><div class="dot emo" aria-hidden="true">⛪</div><div class="ev"><b>Cérémonie religieuse</b><span>À l'église · adresse communiquée prochainement</span></div></li><li class="step"><div class="tm">17h00</div><div class="dot emo" aria-hidden="true">🥂</div><div class="ev"><b>Vin d'honneur</b><span>Aux Jardins de Joséphine, Évreux, Normandie</span></div></li><li class="step"><div class="tm">19h00</div><div class="dot emo" aria-hidden="true">💑</div><div class="ev"><b>Entrée des mariés</b><span>La soirée commence aux Jardins de Joséphine</span></div></li><li class="step"><div class="tm">19h45</div><div class="dot emo" aria-hidden="true">🛎️</div><div class="ev"><b>Dîner</b><span>À table !</span></div></li><li class="step"><div class="tm">23h00</div><div class="dot emo" aria-hidden="true">🎂</div><div class="ev"><b>Découpe du gâteau</b><span>Un moment tout en douceur</span></div></li><li class="step"><div class="tm">23h30</div><div class="dot emo" aria-hidden="true">💃</div><div class="ev"><b>Ouverture du bal</b><span>Puis on danse jusqu'au bout de la nuit</span></div></li></ol>
       </div>
     </div>
   </section>
