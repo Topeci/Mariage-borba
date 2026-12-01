@@ -362,6 +362,25 @@ section:not(.dark):not(.cdown)>.wrap:not(.paper) p{color:var(--espresso)}
 .card .rl{font-size:4.2cqw!important}
 
 .card .rl{margin-top:2.6cqw!important}
+
+/* ===== Accueil aux couleurs et polices du mariage ===== */
+.hero{padding:76px 16px 92px!important;gap:0!important;min-height:100svh}
+.hero .arch{width:min(52vw,250px)!important;margin-bottom:18px}
+.hero .label{color:#6f5a45!important;font-size:11px;letter-spacing:.3em}
+.hero h1{margin:6px 0 0}
+.hero h1 .s{font-family:var(--calli);color:#5f7058;font-size:clamp(50px,14.5vw,96px);line-height:1.08;letter-spacing:0;padding:0 .2em}
+.hero h1 .amp{font-family:var(--lejour);font-style:normal;color:#6f5a45!important;font-size:clamp(22px,6vw,34px);line-height:1;margin:-.15em 0 -.05em}
+.hero .theme{font-family:var(--lejour);color:#6f5a45;font-size:clamp(17px,4.6vw,22px);letter-spacing:.02em;margin-top:10px}
+.hero .date{font-family:var(--sans);font-weight:500;font-size:clamp(14px,3.9vw,17px);letter-spacing:.3em;color:#6f5a45;margin-top:12px}
+.hero .place{font-size:13px;letter-spacing:.06em;color:#6f5a45!important;margin-top:4px}
+.hero .btns{margin-top:20px;gap:10px;flex-wrap:nowrap}
+.hero .btn{padding:12px 20px;display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
+.hero .btn.solid{background:#5f7058;border-color:#5f7058;color:#fdfbf6}
+.hero .btn:not(.solid){border-color:#6f5a45!important;color:#6f5a45!important;background:transparent!important}
+.hero .btn svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.3}
+#music{background:rgba(95,112,88,.92)!important;border-color:rgba(253,251,246,.5)!important;color:#fdfbf6!important}
+@media (max-height:700px){.hero{padding-top:66px!important}.hero .arch{width:min(36vw,170px)!important;margin-bottom:12px}.hero h1 .s{font-size:clamp(40px,11.5vw,76px)}.hero .theme{margin-top:6px}.hero .date{margin-top:8px}.hero .btns{margin-top:14px}}
+@media (min-width:960px){.hero{gap:clamp(48px,7vw,110px)!important}.hero .arch{width:min(400px,32vw)!important;margin:0}.hero h1 .s{font-size:clamp(76px,7.4vw,118px);padding:0}.hero .btns{justify-content:flex-start}.hero h1 .amp{margin-left:.15em}}
 </style>
 </head>
 <body>
@@ -395,9 +414,10 @@ section:not(.dark):not(.cdown)>.wrap:not(.paper) p{color:var(--espresso)}
     <div class="hero-txt">
     <div class="label">Le mariage de</div>
     <h1><span class="s">Prunelle</span><span class="amp">&amp;</span><span class="s">Jean-Louis</span></h1>
+    <div class="theme">A Love Story from Abidjan</div>
     <div class="date">24 · 04 · 2027</div>
     <div class="place">Les Jardins de Joséphine, Évreux</div>
-    <div class="btns"><a class="btn solid" href="#rsvp">Je réponds</a><a class="btn" id="cal" target="_blank" rel="noopener">Ajouter à mon agenda</a></div>
+    <div class="btns"><a class="btn solid" href="#rsvp">Je réponds</a><a class="btn" id="cal" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="3" width="12" height="11" rx="1.5"/><path d="M2 6.5h12M5.5 1.5v3M10.5 1.5v3"/></svg>Agenda</a></div>
     </div>
   </header>
 
