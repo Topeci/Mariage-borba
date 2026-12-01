@@ -510,6 +510,18 @@ section:not(.dark):not(.cdown)>.wrap:not(.paper) p{color:var(--espresso)}
 
 #jourj h2{align-items:center!important}
 #jourj h2 .jj-img{height:clamp(64px,17vw,112px);width:auto;display:block;margin:.08em 0 -.12em .02em;filter:drop-shadow(0 1px 0 rgba(0,0,0,.08))}
+
+/* ===== Chapitre II : De Paris à la Normandie, étapes dans l'ordre ===== */
+#lieu h2.trip{display:flex;flex-direction:column;align-items:center;line-height:1;margin-bottom:6px}
+#lieu h2.trip .s{font-family:var(--calli)!important;font-style:normal;font-weight:400;font-size:clamp(44px,12.5vw,76px);color:#5f7058;line-height:1.15;padding:0 .15em}
+#lieu h2.trip .trip-a{font-family:var(--lejour);font-size:clamp(14px,3.8vw,18px);letter-spacing:.3em;text-transform:uppercase;color:#6f5a45;margin:2px 0 -2px}
+.stops{list-style:none;margin:26px 0 0;padding:0;counter-reset:none}
+.stop{position:relative;padding:30px 0 6px;border-top:1px solid rgba(111,90,69,.22)}
+.stop:first-child{border-top:0;padding-top:10px}
+.stop .n{display:grid;place-items:center;width:30px;height:30px;margin:0 auto 12px;border-radius:50%;border:1px solid #5f7058;color:#5f7058;font-family:var(--lejour);font-size:15px;line-height:1}
+.stop .label{color:#6f5a45!important;margin-bottom:10px}
+.stop .stamp{width:124px;height:124px;margin:6px auto 14px;color:#6f5a45}
+.stop .stamp text[font-family^="Bodoni"]{font-family:"Le Jour Serif",Georgia,serif}
 </style>
 </head>
 <body>
@@ -586,8 +598,23 @@ section:not(.dark):not(.cdown)>.wrap:not(.paper) p{color:var(--espresso)}
   <section id="lieu">
     <div class="wrap paper">
       <div class="chap label">Chapitre II</div>
-      <h2><span class="s">Le lieu</span></h2>
-      <svg class="stamp" viewBox="0 0 150 150" aria-hidden="true">
+      <h2 class="trip"><span class="s">De Paris</span><span class="trip-a">à la</span><span class="s">Normandie</span></h2>
+      <ol class="stops">
+        <li class="stop"><span class="n">1</span>
+          <div class="label">Cérémonie civile · 12h00</div>
+          <p class="addr">Mairie du 16<sup>e</sup><br>71 avenue Henri-Martin<br>75016 Paris</p>
+          <div class="btns">
+          <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Mairie%20du%2016e%20arrondissement%2071%20avenue%20Henri-Martin%2075016%20Paris" target="_blank" rel="noopener">Google Maps</a>
+          <a class="btn" href="https://waze.com/ul?q=71%20avenue%20Henri-Martin%2075016%20Paris&amp;navigate=yes" target="_blank" rel="noopener">Waze</a>
+          </div>
+        </li>
+        <li class="stop"><span class="n">2</span>
+          <div class="label">Cérémonie religieuse · 16h00</div>
+          <p class="addr">À l'église<br>Adresse communiquée prochainement</p>
+        </li>
+        <li class="stop"><span class="n">3</span>
+          <div class="label">Vin d'honneur &amp; soirée · dès 17h00</div>
+          <svg class="stamp" viewBox="0 0 150 150" aria-hidden="true">
         <defs><path id="circ" d="M75 75 m-56 0 a56 56 0 1 1 112 0 a56 56 0 1 1 -112 0"/></defs>
         <circle cx="75" cy="75" r="68" fill="none" stroke="currentColor" stroke-width="1.2"/>
         <circle cx="75" cy="75" r="44" fill="none" stroke="currentColor" stroke-width=".8"/>
@@ -595,24 +622,13 @@ section:not(.dark):not(.cdown)>.wrap:not(.paper) p{color:var(--espresso)}
         <text x="75" y="70" text-anchor="middle" font-family="Bodoni Moda, serif" font-size="22" fill="currentColor">24.04</text>
         <text x="75" y="92" text-anchor="middle" font-family="Jost, sans-serif" font-size="11" letter-spacing="4" fill="currentColor">2027</text>
       </svg>
-      <div class="label lieu-k">Vin d'honneur &amp; soirée · dès 17h00</div>
-      <p class="addr">Les Jardins de Joséphine<br>3 rue des Quinconces<br>27000 Évreux · France</p>
-      <div class="btns">
-        <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Les%20Jardins%20de%20Jos%C3%A9phine%203%20Rue%20des%20Quinconces%2027000%20%C3%89vreux" target="_blank" rel="noopener">Google Maps</a>
-        <a class="btn" href="https://waze.com/ul?q=3%20Rue%20des%20Quinconces%2027000%20Evreux&amp;navigate=yes" target="_blank" rel="noopener">Waze</a>
-      </div>
-      <div class="mairie">
-        <div class="label">Cérémonie religieuse · 16h00</div>
-        <p class="addr">À l'église<br>Adresse communiquée prochainement</p>
-      </div>
-      <div class="mairie">
-        <div class="label">Cérémonie civile · 12h00</div>
-        <p class="addr">Mairie du 16<sup>e</sup><br>71 avenue Henri-Martin<br>75016 Paris</p>
-        <div class="btns">
-          <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Mairie%20du%2016e%20arrondissement%2071%20avenue%20Henri-Martin%2075016%20Paris" target="_blank" rel="noopener">Google Maps</a>
-          <a class="btn" href="https://waze.com/ul?q=71%20avenue%20Henri-Martin%2075016%20Paris&amp;navigate=yes" target="_blank" rel="noopener">Waze</a>
-        </div>
-      </div>
+          <p class="addr">Les Jardins de Joséphine<br>3 rue des Quinconces<br>27000 Évreux · Normandie</p>
+          <div class="btns">
+            <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Les%20Jardins%20de%20Jos%C3%A9phine%203%20Rue%20des%20Quinconces%2027000%20%C3%89vreux" target="_blank" rel="noopener">Google Maps</a>
+            <a class="btn" href="https://waze.com/ul?q=3%20Rue%20des%20Quinconces%2027000%20Evreux&amp;navigate=yes" target="_blank" rel="noopener">Waze</a>
+          </div>
+        </li>
+      </ol>
       <div class="route-info"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17h18M6 17V9l6-4 6 4v8M10 17v-4h4v4"/></svg><div><b>Sur la route</b><span>Entre Paris et Évreux, l'autoroute A13 est payante : pensez à prévoir de quoi régler le péage.</span></div></div>
       <div class="lieu-g">
         <figure class="lg-main"><img src="img/lieu-manoir.jpg" alt="Le manoir vu du ciel" width="801" height="538" loading="lazy"></figure>
