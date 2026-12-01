@@ -456,6 +456,21 @@ section:not(.dark):not(.cdown)>.wrap:not(.paper) p{color:var(--espresso)}
 .cdown .cd small{font-family:var(--sans)}
 
 .cdown .cd-logo{display:block;height:clamp(36px,9.5vw,50px);width:auto;margin:4px auto 2px;opacity:.95}
+
+/* ===== « Le grand jour » : les visages restent dégagés ===== */
+/* téléphone : photo calée en haut, titre au-dessus des visages, logo + texte + décompte en dessous */
+.cdown{background:linear-gradient(180deg,rgba(38,33,27,.52) 0,rgba(38,33,27,.22) 13%,rgba(38,33,27,.14) 26%,rgba(38,33,27,.2) 42%,rgba(38,33,27,.66) 52%,rgba(38,33,27,.74) 100%),linear-gradient(180deg,rgba(58,50,41,0) 84%,#3a3229 99.5%) center top/100% 161.2vw no-repeat,url(img/couple-danse.jpg) center top/100% auto no-repeat,#3a3229!important;
+       padding:6vw 16px 64px!important}
+.cdown .cd-title{margin:0!important}
+.cdown .cd-logo{margin-top:calc(161.2vw * .47 - 6vw - 1.15 * clamp(46px,13vw,84px))!important}
+@media (min-width:600px) and (max-width:959px){.cdown{background-size:100% auto!important}}
+/* ordinateur : photo à gauche, texte à droite, rien par-dessus les visages */
+@media (min-width:960px){
+  .cdown{background:linear-gradient(rgba(38,33,27,.12),rgba(38,33,27,.12)) left top/50% 100% no-repeat,url(img/couple-danse.jpg) left 26%/50% auto no-repeat,#3a3229!important;
+         padding:110px 5vw 110px calc(50% + 5vw)!important;min-height:720px;display:flex;flex-direction:column;justify-content:center}
+  .cdown .cd-logo{margin-top:6px!important}
+  .cdown .countdown{width:100%}
+}
 </style>
 </head>
 <body>
