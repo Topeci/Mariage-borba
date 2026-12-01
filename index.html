@@ -416,15 +416,14 @@ section:not(.dark):not(.cdown)>.wrap:not(.paper) p{color:var(--espresso)}
 @media (max-height:700px){.hero{--aw:min(50vw,230px)}.arc-t{width:var(--aw)!important}.hero .arch{width:var(--aw)!important}}
 @media (min-width:960px){.hero{--aw:min(420px,33vw)}.arc-t text{font-size:5.4px!important}.hero h1.names{font-size:clamp(56px,5.6vw,92px)}}
 
-/* ===== Accueil : branches fleuries du logo qui sortent de derrière la photo (côté droit) ===== */
-.hero{overflow:hidden;overflow:clip}
+/* ===== Accueil : branche fleurie du logo posée sur le bas gauche de la photo (maquette Canva) ===== */
 .hero-media{--top:clamp(20px,6vw,34px)}
 .hero-media .arch{position:relative;z-index:1}
-.vine{position:absolute;z-index:0;pointer-events:none;height:auto;opacity:.85;transition:opacity 1.8s ease 1.1s,transform 2.2s cubic-bezier(.2,.7,.2,1) 1.1s}
-.vine.v1{width:calc(var(--aw)*.52);right:calc(var(--aw)*-.3);top:calc(var(--top) + var(--aw)*.3);transform:rotate(10deg)}
-.vine.v2{width:calc(var(--aw)*.46);right:calc(var(--aw)*-.27);top:calc(var(--top) + var(--aw)*.84);transform:scaleX(-1) rotate(-16deg)}
-.pre .hero .vine{opacity:0}.pre .hero .vine.v1{transform:translate(-14px,0) rotate(10deg)}.pre .hero .vine.v2{transform:translate(-14px,0) scaleX(-1) rotate(-16deg)}
-@media (min-width:960px){.hero-media{--top:44px}.vine.v1{width:calc(var(--aw)*.42);right:calc(var(--aw)*-.2)}.vine.v2{width:calc(var(--aw)*.38);right:calc(var(--aw)*-.18)}}
+.vine{position:absolute;z-index:2;pointer-events:none;height:auto;transition:opacity 1.8s ease 1.1s,transform 2.2s cubic-bezier(.2,.7,.2,1) 1.1s}
+.vine.v1{width:calc(var(--aw)*.69);left:calc(var(--aw)*-.35);top:calc(var(--top) + var(--aw)*.672)}
+.vine.v1{-webkit-mask:linear-gradient(to bottom,#000 77%,transparent 79.5%);mask:linear-gradient(to bottom,#000 77%,transparent 79.5%)} /* la tige s'arrête au bas de la photo */
+.pre .hero .vine{opacity:0;transform:translate(-12px,10px)}
+@media (min-width:960px){.hero-media{--top:44px}}
 </style>
 </head>
 <body>
@@ -457,7 +456,6 @@ section:not(.dark):not(.cdown)>.wrap:not(.paper) p{color:var(--espresso)}
     <div class="hero-media">
       <svg class="arc-t" viewBox="0 0 100 133.33" aria-hidden="true"><path id="arcp" d="M -8 50 A 58 58 0 0 1 108 50" fill="none"/><text><textPath href="#arcp" startOffset="50%" text-anchor="middle">BROOKLYN GARDEN ROMANCE</textPath></text></svg>
       <img class="vine v1" src="img/fleur-1.png" alt="" aria-hidden="true">
-      <img class="vine v2" src="img/fleur-2.png" alt="" aria-hidden="true">
       <div class="arch"><img src="img/couple-colonne.jpg" alt="Prunelle et Jean-Louis" width="1000" height="1499" fetchpriority="high"></div>
       <div class="sub">A Love Story from Abidjan</div>
     </div>
