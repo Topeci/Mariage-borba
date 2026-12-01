@@ -447,6 +447,13 @@ section:not(.dark):not(.cdown)>.wrap:not(.paper) p{color:var(--espresso)}
 .hero .place{display:inline-flex;align-items:center;gap:.6em;text-transform:uppercase;letter-spacing:.3em!important;font-weight:500;font-size:clamp(12px,3.4vw,14px)!important;margin-top:10px!important}
 .hero .place svg{width:1em;height:1.25em;fill:none;stroke:currentColor;stroke-width:1.4}
 @media (min-width:960px){.hero .place{font-size:clamp(14px,1.1vw,17px)!important}}
+
+/* ===== « Le grand jour » aux polices du mariage ===== */
+.cdown .cd-title{font-family:var(--calli)!important;font-style:normal!important;font-weight:400!important;font-size:clamp(46px,13vw,84px)!important;line-height:1.15;letter-spacing:0!important;text-transform:none!important;padding:0 .2em}
+.cdown .cd-txt{font-family:var(--sans);font-weight:300;font-size:clamp(15px,4.1vw,18px);line-height:1.7;max-width:560px;margin:14px auto 0;color:rgba(255,255,255,.94);text-wrap:balance}
+.cdown .countdown{margin-top:30px!important}
+.cdown .cd b{font-family:var(--lejour)!important;font-size:clamp(28px,8.6vw,52px)!important}
+.cdown .cd small{font-family:var(--sans)}
 </style>
 </head>
 <body>
@@ -490,16 +497,15 @@ section:not(.dark):not(.cdown)>.wrap:not(.paper) p{color:var(--espresso)}
   </header>
 
   <section class="cdown" id="compte">
-    <div class="label">Compte à rebours</div>
     <h2 class="cd-title">Le grand jour</h2>
     <div class="cd-hrt"><svg class="hrt" viewBox="0 0 24 22" aria-hidden="true"><path d="M12 21s-9-5.6-9-12A5 5 0 0 1 12 6a5 5 0 0 1 9 3c0 6.4-9 12-9 12z"/></svg></div>
+    <p class="cd-txt">Les plus belles histoires ne se racontent pas, elles se vivent.<br>Et puisque la nôtre mérite une belle fête, rendez-vous le 24&nbsp;avril&nbsp;2027 pour écrire la suite avec nous&nbsp;!</p>
     <div class="countdown" aria-label="Compte à rebours jusqu'au mariage">
       <div class="cd"><b id="cd-d">00</b><small>Jours</small></div>
       <div class="cd"><b id="cd-h">00</b><small>Heures</small></div>
       <div class="cd"><b id="cd-m">00</b><small>Minutes</small></div>
       <div class="cd"><b id="cd-s">00</b><small>Secondes</small></div>
     </div>
-    <p class="cd-date">Samedi 24 avril 2027 · Paris &amp; Évreux</p>
   </section>
 
   <section id="histoire" class="story">
