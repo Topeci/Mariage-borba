@@ -486,7 +486,7 @@ section:not(.dark):not(.cdown)>.wrap:not(.paper) p{color:var(--espresso)}
 #jourj .chap{color:rgba(237,227,200,.8)!important}
 #jourj h2 .s{font-family:var(--calli)!important;font-style:normal;font-weight:400;font-size:clamp(50px,14vw,88px)!important;color:#fdfbf6;letter-spacing:0;line-height:1.15;padding:0 .15em}
 #jourj .route-hint{font-family:var(--sans);color:rgba(237,227,200,.75);text-align:center!important;margin-left:auto!important;margin-right:auto!important}
-.rose{width:52px!important;height:72px!important;margin:-36px 0 0 -26px!important;border-radius:50%;background:#f6f1e4;box-shadow:0 0 0 1px rgba(237,227,200,.7),0 6px 14px rgba(20,28,18,.35);padding:7px 8px;filter:none!important}
+.rose{width:40px!important;height:56px!important;margin:-28px 0 0 -20px!important;border-radius:50%;background:#f6f1e4;box-shadow:0 0 0 1px rgba(237,227,200,.7),0 4px 10px rgba(20,28,18,.32);padding:4px 5px;filter:none!important}
 .rose img{display:block;width:100%;height:100%;object-fit:contain}
 .rail{background:rgba(237,227,200,.28)!important}
 .rail-fill{background:linear-gradient(#ede3c8,#c9b388)!important}
@@ -496,6 +496,9 @@ section:not(.dark):not(.cdown)>.wrap:not(.paper) p{color:var(--espresso)}
 .step .ev span{font-family:var(--sans);font-weight:300;color:rgba(253,251,246,.82)!important}
 .step .dot{background:rgba(237,227,200,.4)!important}
 .step.on .dot{background:#ede3c8!important;box-shadow:0 0 0 6px rgba(237,227,200,.18)!important}
+
+#jourj h2{display:flex;align-items:baseline;justify-content:center;gap:.18em;flex-wrap:nowrap}
+#jourj h2 .jj{font-family:var(--lejour);font-style:normal;font-weight:400;font-size:clamp(46px,12.5vw,80px);line-height:1;color:#ede3c8;letter-spacing:0}
 </style>
 </head>
 <body>
@@ -560,7 +563,7 @@ section:not(.dark):not(.cdown)>.wrap:not(.paper) p{color:var(--espresso)}
   <section class="dark" id="jourj">
     <div class="wrap">
       <div class="chap label">Chapitre I</div>
-      <h2><span class="s">Le jour J</span></h2>
+      <h2><span class="s">Le jour</span> <span class="jj">J</span></h2>
             <div class="route" id="route">
         <div class="rail"><div class="rail-fill" id="railFill"></div></div>
         <div class="rose" id="rose"><img src="img/logo-mariage.png" alt="" width="618" height="900"></div>
