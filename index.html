@@ -67,8 +67,6 @@ body.pre .topnav{opacity:0}
 <title>Prunelle & Jean-Louis</title>
 <link rel="preload" as="image" href="media/ouverture-poster.jpg?v=4">
 <link rel="preload" as="image" href="img/logo-mariage.png">
-<link rel="preload" as="image" href="img/fleur-1.png">
-<link rel="preload" as="image" href="img/fleur-2.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mrs+Saint+Delafield&family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Jost:wght@300;400;500&display=swap">
 <style>
@@ -314,18 +312,16 @@ section:not(.dark):not(.cdown)>.wrap:not(.paper) p{color:var(--espresso)}
 .fin-logo{display:block;width:clamp(110px,30vw,150px);height:auto;margin:0 auto 14px}
 .paper{background:#fffefa!important}
 
-/* ===== Écran d'invitation : branches fleuries du logo, au trait ===== */
-.sprig{position:absolute;z-index:2;pointer-events:none;opacity:0;width:clamp(130px,36vw,230px);transition:opacity 1.8s ease .45s,transform 2.4s cubic-bezier(.2,.7,.2,1) .45s}
-.sprig img{display:block;width:100%;height:auto}
-.sprig.tr{top:calc(env(safe-area-inset-top,0px) + 6px);right:-8px;transform:translate(18px,-18px) rotate(6deg)}
-.sprig.bl{bottom:calc(env(safe-area-inset-bottom,0px) + 6px);left:-8px;transform:translate(-18px,18px) rotate(6deg)}
-.sprig.tl,.sprig.br{width:clamp(95px,26vw,165px)}
-.sprig.tl{top:calc(env(safe-area-inset-top,0px) + 4px);left:-10px;transform:translate(-14px,-14px) rotate(-6deg)}
-.sprig.br{bottom:calc(env(safe-area-inset-bottom,0px) + 4px);right:-10px;transform:translate(14px,14px) rotate(-6deg)}
-.sprig.tl img,.sprig.br img{transform:scaleX(-1)}
-.end .sprig{transform:none}
-.end .sprig.tr,.end .sprig.bl{opacity:.62}
-.end .sprig.tl,.end .sprig.br{opacity:.38}
+
+/* ===== Accueil : branches fleuries du logo, au trait ===== */
+.hero{position:relative;overflow:hidden}
+.hero>.arch,.hero>.hero-txt{position:relative;z-index:1}
+.hsprig{position:absolute;z-index:0;pointer-events:none;width:clamp(120px,34vw,250px);opacity:.5;transition:opacity 2s ease .6s,transform 2.6s cubic-bezier(.2,.7,.2,1) .6s}
+.hsprig img{display:block;width:100%;height:auto}
+.hsprig.tr{top:64px;right:-10px}
+.hsprig.bl{bottom:-6px;left:-10px}
+.pre .hsprig{opacity:0}.pre .hsprig.tr{transform:translate(16px,-16px)}.pre .hsprig.bl{transform:translate(-16px,16px)}
+@media (min-width:960px){.hsprig{width:clamp(200px,18vw,300px)}.hsprig.tr{top:70px;right:2vw}.hsprig.bl{left:2vw;bottom:0}}
 </style>
 </head>
 <body>
@@ -338,10 +334,6 @@ section:not(.dark):not(.cdown)>.wrap:not(.paper) p{color:var(--espresso)}
     <div class="poster"></div>
   </div>
   <div class="veil"></div>
-  <div class="sprig tr" aria-hidden="true"><img src="img/fleur-1.png" alt=""></div>
-  <div class="sprig bl" aria-hidden="true"><img src="img/fleur-2.png" alt=""></div>
-  <div class="sprig tl" aria-hidden="true"><img src="img/fleur-1.png" alt=""></div>
-  <div class="sprig br" aria-hidden="true"><img src="img/fleur-2.png" alt=""></div>
   <div class="reveal" aria-hidden="true">
     <img class="rlogo" src="img/logo-mariage.png" alt="Logo du mariage de Prunelle et Jean-Louis" width="618" height="900">
     <div class="rinv">Vous êtes invités au mariage de</div>
@@ -358,6 +350,8 @@ section:not(.dark):not(.cdown)>.wrap:not(.paper) p{color:var(--espresso)}
 <nav class="topnav" id="topnav"><a class="brand" href="#top" aria-label="Accueil"><img src="img/logo-mariage-s.png" alt="" width="110" height="160"></a><div class="links"><a href="#histoire">Histoire</a><a href="#jourj">Programme</a><a href="#rsvp">Réponse</a></div></nav>
 <main id="top">
   <header class="hero">
+    <div class="hsprig tr" aria-hidden="true"><img src="img/fleur-1.png" alt=""></div>
+    <div class="hsprig bl" aria-hidden="true"><img src="img/fleur-2.png" alt=""></div>
     <div class="arch"><img src="img/couple-colonne.jpg" alt="Prunelle et Jean-Louis" width="1000" height="1499" fetchpriority="high"></div>
     <div class="hero-txt">
     <div class="label">Le mariage de</div>
