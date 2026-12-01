@@ -352,6 +352,14 @@ section:not(.dark):not(.cdown)>.wrap:not(.paper) p{color:var(--espresso)}
 /* écriture calligraphiée : laisser de la place aux boucles (le P de Prunelle) pour que l'effet métallisé ne les coupe pas */
 .card .rn{padding:.28em .5em .22em;margin-left:-.5em;margin-right:-.5em;margin-bottom:-.22em}
 .card .rn{margin-top:calc(3cqw - .28em)}
+
+/* carte : trois lignes — invitation, prénoms, date */
+.card{width:min(70%,84vw)!important;left:calc(50% - min(35%,42vw))!important}
+.card-in{padding:9cqw 5cqw!important}
+.card .rinv{font-size:2.95cqw!important;letter-spacing:.17em!important;max-width:none!important;white-space:nowrap}
+.card .rn{white-space:nowrap!important;font-size:10cqw!important}
+.card .rn span{display:inline!important}
+.card .rl{font-size:4.2cqw!important}
 </style>
 </head>
 <body>
@@ -366,7 +374,7 @@ section:not(.dark):not(.cdown)>.wrap:not(.paper) p{color:var(--espresso)}
     <div class="card" aria-hidden="true"><div class="card-in">
       <div class="rlogo foil-logo"></div>
       <div class="rinv">Vous êtes invités au mariage de</div>
-      <div class="rn"><span>Prunelle</span><span class="ramp">&amp;</span><span>Jean-Louis</span></div>
+      <div class="rn"><span class="fit">Prunelle &amp; Jean-Louis</span></div>
       <div class="rl">24 · 04 · 2027</div>
     </div></div>
     <div class="pocket"></div>
@@ -752,6 +760,13 @@ $i('ff').addEventListener('submit',async e=>{e.preventDefault();const q=$i('fnom
           btn.onclick=()=>{btn.remove();d.insertAdjacentHTML('beforeend',miniPlan(j.plan,x.tableId,x.siege))};d.appendChild(btn)}}
       out.appendChild(d)})
   }catch(err){out.innerHTML='<p>Recherche impossible pour le moment.</p>'}});
+
+/* ============ Carte : les prénoms tiennent toujours sur une seule ligne ============ */
+(function(){const rn=document.querySelector('.card .rn'),fit=rn&&rn.querySelector('.fit'),box=document.querySelector('.card-in');if(!fit)return;
+  function size(){rn.style.fontSize='';const avail=box.clientWidth-parseFloat(getComputedStyle(box).paddingLeft)*2;let fs=parseFloat(getComputedStyle(rn).fontSize),w=fit.getBoundingClientRect().width;
+    if(w>avail&&w>0){rn.style.setProperty('font-size',(fs*avail/w*.97).toFixed(2)+'px','important')}}
+  size();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(size);addEventListener('resize',size);
+  document.addEventListener('animationstart',e=>{if(e.animationName==='cardOut')setTimeout(size,30)});})();
 </script>
 
 </body>
