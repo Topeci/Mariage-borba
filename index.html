@@ -522,6 +522,11 @@ section:not(.dark):not(.cdown)>.wrap:not(.paper) p{color:var(--espresso)}
 .stop .label{color:#6f5a45!important;margin-bottom:10px}
 .stop .stamp{width:124px;height:124px;margin:6px auto 14px;color:#6f5a45}
 .stop .stamp text[font-family^="Bodoni"]{font-family:"Le Jour Serif",Georgia,serif}
+
+#lieu h2.trip{flex-direction:row!important;justify-content:center;align-items:baseline;white-space:nowrap;font-size:clamp(34px,9.6vw,64px)}
+#lieu h2.trip .s{font-size:1em!important;padding:0!important}
+#lieu h2.trip .trip-a{font-size:.32em!important;margin:0 .35em!important;letter-spacing:.24em;vertical-align:.4em}
+.stop:first-child{padding-top:22px}
 </style>
 </head>
 <body>
@@ -598,9 +603,9 @@ section:not(.dark):not(.cdown)>.wrap:not(.paper) p{color:var(--espresso)}
   <section id="lieu">
     <div class="wrap paper">
       <div class="chap label">Chapitre II</div>
-      <h2 class="trip"><span class="s">De Paris</span><span class="trip-a">à la</span><span class="s">Normandie</span></h2>
+      <h2 class="trip"><span class="fitl"><span class="s">De Paris</span> <span class="trip-a">à la</span> <span class="s">Normandie</span></span></h2>
       <ol class="stops">
-        <li class="stop"><span class="n">1</span>
+        <li class="stop">
           <div class="label">Cérémonie civile · 12h00</div>
           <p class="addr">Mairie du 16<sup>e</sup><br>71 avenue Henri-Martin<br>75016 Paris</p>
           <div class="btns">
@@ -608,20 +613,12 @@ section:not(.dark):not(.cdown)>.wrap:not(.paper) p{color:var(--espresso)}
           <a class="btn" href="https://waze.com/ul?q=71%20avenue%20Henri-Martin%2075016%20Paris&amp;navigate=yes" target="_blank" rel="noopener">Waze</a>
           </div>
         </li>
-        <li class="stop"><span class="n">2</span>
+        <li class="stop">
           <div class="label">Cérémonie religieuse · 16h00</div>
           <p class="addr">À l'église<br>Adresse communiquée prochainement</p>
         </li>
-        <li class="stop"><span class="n">3</span>
+        <li class="stop">
           <div class="label">Vin d'honneur &amp; soirée · dès 17h00</div>
-          <svg class="stamp" viewBox="0 0 150 150" aria-hidden="true">
-        <defs><path id="circ" d="M75 75 m-56 0 a56 56 0 1 1 112 0 a56 56 0 1 1 -112 0"/></defs>
-        <circle cx="75" cy="75" r="68" fill="none" stroke="currentColor" stroke-width="1.2"/>
-        <circle cx="75" cy="75" r="44" fill="none" stroke="currentColor" stroke-width=".8"/>
-        <text font-family="Jost, sans-serif" font-size="10" letter-spacing="3.2" fill="currentColor"><textPath href="#circ">LES JARDINS DE JOSÉPHINE · ÉVREUX · </textPath></text>
-        <text x="75" y="70" text-anchor="middle" font-family="Bodoni Moda, serif" font-size="22" fill="currentColor">24.04</text>
-        <text x="75" y="92" text-anchor="middle" font-family="Jost, sans-serif" font-size="11" letter-spacing="4" fill="currentColor">2027</text>
-      </svg>
           <p class="addr">Les Jardins de Joséphine<br>3 rue des Quinconces<br>27000 Évreux · Normandie</p>
           <div class="btns">
             <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Les%20Jardins%20de%20Jos%C3%A9phine%203%20Rue%20des%20Quinconces%2027000%20%C3%89vreux" target="_blank" rel="noopener">Google Maps</a>
@@ -932,6 +929,12 @@ $i('ff').addEventListener('submit',async e=>{e.preventDefault();const q=$i('fnom
 /* ============ Accueil : les prénoms tiennent toujours sur une seule ligne ============ */
 (function(){const h=document.querySelector('.hero h1.names'),f=h&&h.querySelector('.fitl'),box=document.querySelector('.hero .hero-txt');if(!f)return;
   function size(){h.style.fontSize='';const avail=Math.min(box.clientWidth,innerWidth-32);let fs=parseFloat(getComputedStyle(h).fontSize),w=f.getBoundingClientRect().width;
+    if(w>avail&&w>0)h.style.fontSize=(fs*avail/w*.97).toFixed(2)+'px'}
+  size();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(size);addEventListener('resize',size);})();
+
+/* ============ « De Paris à la Normandie » toujours sur une ligne ============ */
+(function(){const h=document.querySelector('#lieu h2.trip'),f=h&&h.querySelector('.fitl');if(!f)return;
+  function size(){h.style.fontSize='';const cs=getComputedStyle(h.parentElement);const avail=h.parentElement.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight)-16;const fs=parseFloat(getComputedStyle(h).fontSize),w=f.getBoundingClientRect().width;
     if(w>avail&&w>0)h.style.fontSize=(fs*avail/w*.97).toFixed(2)+'px'}
   size();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(size);addEventListener('resize',size);})();
 </script>
