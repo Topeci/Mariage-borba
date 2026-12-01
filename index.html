@@ -402,7 +402,7 @@ section:not(.dark):not(.cdown)>.wrap:not(.paper) p{color:var(--espresso)}
 @media (min-width:960px){.arc-t text{font-size:6.2px!important}.hero-media{margin-bottom:0!important}}
 
 /* accueil : photo plus grande, thème à la largeur de la photo, prénoms sur une seule ligne */
-.hero{--aw:min(64vw,300px)}
+.hero{--aw:min(72vw,330px)}
 .hero .arch{width:var(--aw)!important}
 .arc-t{width:var(--aw)!important}
 .arc-t text{font-size:6.6px!important}
@@ -413,7 +413,7 @@ section:not(.dark):not(.cdown)>.wrap:not(.paper) p{color:var(--espresso)}
 .hero h1.names .s{font-size:1em}
 .hero h1.names{font-size:clamp(34px,10.5vw,64px)}
 .hero h1.names .amp{font-size:.5em;vertical-align:.18em;margin:0 .08em!important}
-@media (max-height:700px){.hero{--aw:min(50vw,230px)}.arc-t{width:var(--aw)!important}.hero .arch{width:var(--aw)!important}}
+@media (max-height:700px){.hero{--aw:min(54vw,240px)}.arc-t{width:var(--aw)!important}.hero .arch{width:var(--aw)!important}}
 @media (min-width:960px){.hero{--aw:min(420px,33vw)}.arc-t text{font-size:5.4px!important}.hero h1.names{font-size:clamp(56px,5.6vw,92px)}}
 
 /* ===== Accueil : branche fleurie du logo posée sur le bas gauche de la photo (maquette Canva) ===== */
@@ -427,8 +427,8 @@ section:not(.dark):not(.cdown)>.wrap:not(.paper) p{color:var(--espresso)}
 
 /* ===== Accueil sur ordinateur : composition pleine, photo plus grande, fleur coupée par le bord comme sur téléphone ===== */
 @media (min-width:960px){
-  .hero{--aw:min(40vw,calc((100svh - 240px)*.75),620px);flex-direction:row!important;justify-content:flex-start!important;align-items:center!important;
-        padding:84px 4vw 60px calc(var(--aw)*.2)!important;gap:clamp(56px,7vw,150px)!important}
+  .hero{--aw:min(44vw,calc((100svh - 205px)*.75),680px);flex-direction:row!important;justify-content:flex-start!important;align-items:center!important;
+        padding:84px 5vw 60px 8vw!important;gap:clamp(56px,7vw,150px)!important}
   .hero .hero-txt{flex:1;min-width:0;max-width:none!important;display:flex;flex-direction:column;align-items:center;text-align:center}
   .hero .btns{justify-content:center!important}
   .hero h1.names{font-size:clamp(68px,6.6vw,128px)}
