@@ -745,6 +745,7 @@ section:not(.dark):not(.cdown)>.wrap:not(.paper) p{color:var(--espresso)}
   </footer>
 </main>
 
+<audio id="bgm" src="media/marche-nuptiale.m4a" preload="auto" loop playsinline></audio>
 <button id="music" class="off" aria-label="Musique" hidden><svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 18a3 3 0 1 1-2-2.83V5l12-2v12a3 3 0 1 1-2-2.83V7.3L9 8.7V18z"/></svg></button>
 
 <script src="config.js"></script>
@@ -811,10 +812,11 @@ function frame(){const now=performance.now(),dt=Math.min(3,(now-lastF)/16.7);las
   if(FL.length||PT.length||P.length||now<petalsUntil)requestAnimationFrame(frame);else{fxOn=false;cx.clearRect(0,0,W,H)}}
 
 /* ============ Sons ============ */
-let ac,fxOut,musicOut,NB,playing=false,mTimer;
+let ac,fxOut,musicOut,NB,playing=false,mTimer,bgmGain;
 function audio(){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume();
   if(!fxOut){fxOut=ac.createGain();fxOut.gain.value=.9;fxOut.connect(ac.destination);
     musicOut=ac.createGain();musicOut.gain.value=.55;const d=ac.createDelay();d.delayTime.value=.3;const fb=ac.createGain();fb.gain.value=.28;musicOut.connect(ac.destination);musicOut.connect(d);d.connect(fb);fb.connect(d);d.connect(ac.destination);
+    try{const el=document.getElementById('bgm');bgmGain=ac.createGain();bgmGain.gain.value=0;ac.createMediaElementSource(el).connect(bgmGain);bgmGain.connect(ac.destination);const pp=el.play();if(pp&&pp.catch)pp.catch(()=>{})}catch(_){}
     NB=ac.createBuffer(1,ac.sampleRate*2,ac.sampleRate);const ch=NB.getChannelData(0);for(let i=0;i<ch.length;i++)ch[i]=Math.random()*2-1}
   return true}catch(e){return false}}
 function noise(when,dur,o){const s=ac.createBufferSource();s.buffer=NB;const f=ac.createBiquadFilter();f.type=o.type||'bandpass';f.frequency.setValueAtTime(o.f0,when);f.frequency.exponentialRampToValueAtTime(o.f1||o.f0,when+dur);f.Q.value=o.q||1;
@@ -830,15 +832,16 @@ const S={
   bell(f,when,vol){[[.5,.8],[1,1],[1.19,.5],[1.5,.35],[2,.45],[2.5,.2],[3,.15],[4.07,.1]].forEach(([m,a],i)=>tone(f*m,when,vol*a,Math.max(.8,4-i*.4),'sine',fxOut))},
   bells(){const w=ac.currentTime;const sc=[1047,932,831,784,698,622,587,523];for(let r=0;r<2;r++)sc.forEach((f,i)=>S.bell(f/2,w+r*2.2+i*.26,.07))}
 };
-const n={A4:440,B4:494,C5:523,D5:587,E5:659,F5:698,G5:784,G4:392};
-const MEL=[['G4',1],['C5',1.5],['C5',.5],['C5',3],['G4',1],['D5',1.5],['B4',.5],['C5',3],['G4',1],['C5',1.5],['F5',.5],['F5',1.5],['E5',.5],['D5',1],['C5',1.5],['B4',.5],['C5',1],['D5',3],
-  ['G4',1],['C5',1.5],['C5',.5],['C5',3],['G4',1],['D5',1.5],['B4',.5],['C5',3],['G4',1],['C5',1.5],['E5',.5],['G5',1.5],['E5',.5],['C5',1],['A4',1.5],['F5',.5],['D5',1],['C5',1],['B4',1],['C5',4]];
-const BASS={C5:131,D5:98,B4:98,G4:131};
-function playMelody(){if(!playing)return;let w=ac.currentTime+.1,beat=.56;
-  for(const[k,d]of MEL){const f=n[k];tone(f,w,.1,Math.min(2.2,d*beat+1),'triangle');tone(f*2,w,.025,.9,'sine');if(d>=3)tone(BASS[k]||131,w,.07,d*beat+.8,'sine');w+=d*beat}
-  const total=MEL.reduce((a,[,d])=>a+d,0)*beat;mTimer=setTimeout(playMelody,(total+3)*1000)}
-function startMusic(){if(!ac)return;playing=true;musicOut.gain.setTargetAtTime(.55,ac.currentTime,.1);const b=document.getElementById('music');b.hidden=false;b.className='on';playMelody()}
-document.getElementById('music').onclick=function(){if(!ac)return;playing=!playing;this.className=playing?'on':'off';if(playing){ac.resume();playMelody()}else{clearTimeout(mTimer);musicOut.gain.setTargetAtTime(0,ac.currentTime,.15)}};
+/* Musique : Marche nuptiale de Mendelssohn (fichier audio), jouée en boucle */
+const bgm=document.getElementById('bgm');
+function bgmOn(fromStart){if(!ac)return;playing=true;ac.resume();if(fromStart){try{bgm.currentTime=0}catch(_){}}
+  const pp=bgm.play();if(pp&&pp.catch)pp.catch(()=>{});
+  if(bgmGain){bgmGain.gain.cancelScheduledValues(ac.currentTime);bgmGain.gain.setTargetAtTime(.8,ac.currentTime,.6)}
+  const b=document.getElementById('music');b.hidden=false;b.className='on'}
+function bgmOff(){playing=false;document.getElementById('music').className='off';
+  if(bgmGain){bgmGain.gain.setTargetAtTime(0,ac.currentTime,.25);setTimeout(()=>{if(!playing)bgm.pause()},900)}else bgm.pause()}
+function startMusic(){bgmOn(true)}
+document.getElementById('music').onclick=function(){if(!ac)audio();playing?bgmOff():bgmOn(false)};
 
 /* ============ Scénario d'ouverture : vidéo, puis transition vers le site ============ */
 const intro=document.getElementById('intro'),flash=document.getElementById('flash'),ov=document.getElementById('ov');
