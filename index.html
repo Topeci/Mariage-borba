@@ -68,6 +68,7 @@ body.pre .topnav{opacity:0}
 <link rel="preload" as="image" href="media/ouverture-poster.jpg?v=4">
 <link rel="preload" as="image" href="img/logo-mariage.png">
 <link rel="preload" as="image" href="media/poche.webp">
+<link rel="preload" as="image" href="img/carton.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mrs+Saint+Delafield&family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Jost:wght@300;400;500&display=swap">
 <style>
@@ -321,7 +322,7 @@ section:not(.dark):not(.cdown)>.wrap:not(.paper) p{color:var(--espresso)}
 .pocket{position:absolute;left:0;right:0;top:59.375%;height:40.625%;background:url(media/poche.webp) center top/100% 100% no-repeat;z-index:3;opacity:0;pointer-events:none}
 .end .pocket{opacity:1;transition:opacity .01s linear .5s}
 .card{position:absolute;left:17%;width:66%;top:24%;aspect-ratio:5/7;z-index:2;opacity:0;container-type:inline-size;
-  background:linear-gradient(160deg,#fffefb 0%,#fbf8f1 55%,#f6f1e6 100%);border-radius:3px;
+  background:linear-gradient(160deg,rgba(255,255,255,.35) 0%,rgba(255,255,255,0) 50%,rgba(120,95,60,.06) 100%),#fbf8f1 url(img/carton.jpg) 0 0/360px repeat;border-radius:3px;
   box-shadow:0 1px 0 #e6ddcb,0 2px 0 #ddd3bf,0 3px 4px rgba(70,50,30,.16),0 10px 22px -12px rgba(70,50,30,.35)}
 .card::before{content:"";position:absolute;inset:3.2cqw;border:1px solid rgba(95,112,88,.55);outline:1px solid rgba(95,112,88,.25);outline-offset:-1.6cqw;pointer-events:none}
 .card-in{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:9cqw 7cqw}
