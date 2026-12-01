@@ -424,6 +424,20 @@ section:not(.dark):not(.cdown)>.wrap:not(.paper) p{color:var(--espresso)}
 .vine.v1{-webkit-mask:linear-gradient(to bottom,#000 77%,transparent 79.5%);mask:linear-gradient(to bottom,#000 77%,transparent 79.5%)} /* la tige s'arrête au bas de la photo */
 .pre .hero .vine{opacity:0;transform:translate(-12px,10px)}
 @media (min-width:960px){.hero-media{--top:44px}}
+
+/* ===== Accueil sur ordinateur : composition pleine, photo plus grande, fleur coupée par le bord comme sur téléphone ===== */
+@media (min-width:960px){
+  .hero{--aw:min(40vw,calc((100svh - 240px)*.75),620px);flex-direction:row!important;justify-content:flex-start!important;align-items:center!important;
+        padding:84px 4vw 60px calc(var(--aw)*.2)!important;gap:clamp(56px,7vw,150px)!important}
+  .hero .hero-txt{flex:1;min-width:0;max-width:none!important;display:flex;flex-direction:column;align-items:center;text-align:center}
+  .hero .btns{justify-content:center!important}
+  .hero h1.names{font-size:clamp(68px,6.6vw,128px)}
+  .hero .date{font-size:clamp(18px,1.5vw,24px)!important;margin-top:20px!important}
+  .hero .place{font-size:clamp(15px,1.15vw,18px)!important;margin-top:8px!important}
+  .hero .btns{margin-top:34px!important;gap:14px!important}
+  .hero .btn{padding:16px 30px!important;font-size:12px!important}
+  .hero-media .sub{font-size:calc(var(--aw)*.041)!important;margin-top:20px!important}
+}
 </style>
 </head>
 <body>
