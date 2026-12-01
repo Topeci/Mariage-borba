@@ -67,6 +67,7 @@ body.pre .topnav{opacity:0}
 <title>Prunelle & Jean-Louis</title>
 <link rel="preload" as="image" href="media/ouverture-poster.jpg?v=4">
 <link rel="preload" as="image" href="img/logo-mariage.png">
+<link rel="preload" as="image" href="media/poche.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mrs+Saint+Delafield&family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Jost:wght@300;400;500&display=swap">
 <style>
@@ -113,12 +114,12 @@ button{font:inherit;cursor:pointer}
 .end .reveal{opacity:1;transform:translate(-50%,-50%)}
 .reveal .rb{font-family:var(--script);font-size:clamp(54px,15vw,96px);line-height:1;color:var(--espresso)}
 .reveal .rb .hrt{width:.55em;height:.55em}
-.reveal .rlogo{display:block;width:clamp(112px,31vw,165px);height:auto;margin:0 auto clamp(20px,5.5vw,30px);transform:scale(.94);transition:transform 1.8s cubic-bezier(.2,.7,.2,1) .35s}
+.card .rlogo,.reveal .rlogo{display:block;width:clamp(112px,31vw,165px);height:auto;margin:0 auto clamp(20px,5.5vw,30px);transform:scale(.94);transition:transform 1.8s cubic-bezier(.2,.7,.2,1) .35s}
 .end .reveal .rlogo{transform:scale(1)}
 .end #skip{opacity:0;pointer-events:none;transition:opacity .4s}
-.reveal .rinv{font-family:var(--sans);font-size:clamp(11.5px,3.2vw,13px);font-weight:500;letter-spacing:.28em;text-transform:uppercase;color:#6f5a45;line-height:1.7;text-wrap:balance}
-.reveal .rn{white-space:nowrap;font-family:var(--calli);font-style:normal;font-size:clamp(36px,9.6vw,50px);line-height:1.1;margin-top:6px;color:#5f7058}
-.reveal .rl{font-family:var(--sans);font-size:clamp(14px,3.9vw,17px);font-weight:500;letter-spacing:.3em;text-transform:uppercase;color:#6f5a45;margin-top:16px}
+.card .rinv,.reveal .rinv{font-family:var(--sans);font-size:clamp(11.5px,3.2vw,13px);font-weight:500;letter-spacing:.28em;text-transform:uppercase;color:#6f5a45;line-height:1.7;text-wrap:balance}
+.card .rn,.reveal .rn{white-space:nowrap;font-family:var(--calli);font-style:normal;font-size:clamp(36px,9.6vw,50px);line-height:1.1;margin-top:6px;color:#5f7058}
+.card .rl,.reveal .rl{font-family:var(--sans);font-size:clamp(14px,3.9vw,17px);font-weight:500;letter-spacing:.3em;text-transform:uppercase;color:#6f5a45;margin-top:16px}
 .gold{background:linear-gradient(120deg,#9c7a35 0%,#d9bc76 28%,#a8843c 50%,#ecd391 72%,#a07a32 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
 .hint{position:absolute;left:0;right:0;top:calc(env(safe-area-inset-top,0px) + 30vh);text-align:center;color:#8a7458;font-family:var(--sans);font-size:11px;letter-spacing:.34em;text-transform:uppercase;font-weight:500;z-index:9;transition:opacity .5s;animation:breathe 2.4s ease-in-out infinite;pointer-events:none;text-shadow:0 1px 8px rgba(255,250,240,.9)}
 .hint svg{display:block;margin:8px auto 0;width:14px;height:14px;stroke:#8a7458;fill:none;stroke-width:1.5}
@@ -313,6 +314,29 @@ section:not(.dark):not(.cdown)>.wrap:not(.paper) p{color:var(--espresso)}
 .paper{background:#fffefa!important}
 
 
+
+/* ===== Carte d'invitation qui sort de l'enveloppe ===== */
+.vbox .veil{z-index:1}
+.end .veil{opacity:.55!important;transform:scale(1.25)!important}
+.pocket{position:absolute;left:0;right:0;top:59.375%;height:40.625%;background:url(media/poche.webp) center top/100% 100% no-repeat;z-index:3;opacity:0;pointer-events:none}
+.end .pocket{opacity:1;transition:opacity .01s linear .5s}
+.card{position:absolute;left:17%;width:66%;top:24%;aspect-ratio:5/7;z-index:2;opacity:0;container-type:inline-size;
+  background:linear-gradient(160deg,#fffefb 0%,#fbf8f1 55%,#f6f1e6 100%);border-radius:3px;
+  box-shadow:0 1px 0 #e6ddcb,0 2px 0 #ddd3bf,0 3px 4px rgba(70,50,30,.16),0 10px 22px -12px rgba(70,50,30,.35)}
+.card::before{content:"";position:absolute;inset:3.2cqw;border:1px solid rgba(95,112,88,.55);outline:1px solid rgba(95,112,88,.25);outline-offset:-1.6cqw;pointer-events:none}
+.card-in{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:9cqw 7cqw}
+.card .rlogo{width:27cqw;height:auto;margin:0 auto 6cqw;transform:none;transition:none}
+.card .rinv{font-size:3.5cqw;letter-spacing:.24em;max-width:70cqw}
+.card .rn{font-size:12.5cqw;line-height:1;margin-top:3cqw;white-space:normal}.card .rn span{display:block}.card .rn .ramp{font-size:.62em;margin:.05em 0}
+.card .rl{font-size:4.3cqw;margin-top:6cqw}
+.end .card{animation:cardOut 2.5s cubic-bezier(.33,.0,.2,1) .5s both}
+@keyframes cardOut{
+  0%{opacity:0;z-index:2;transform:translateY(70%) scale(.84) rotate(0deg)}
+  5%{opacity:1}
+  46%{z-index:2;transform:translateY(-28%) scale(.86) rotate(-1.6deg);box-shadow:0 1px 0 #e6ddcb,0 2px 3px rgba(70,50,30,.18),0 8px 16px -10px rgba(70,50,30,.3)}
+  47%{z-index:5}
+  100%{opacity:1;z-index:5;transform:none;box-shadow:0 1px 0 #e6ddcb,0 2px 0 #ddd3bf,0 4px 7px rgba(70,50,30,.16),0 30px 50px -24px rgba(70,50,30,.55)}}
+@media (prefers-reduced-motion:reduce){.end .card{animation:none;opacity:1;z-index:5}}
 </style>
 </head>
 <body>
@@ -323,13 +347,14 @@ section:not(.dark):not(.cdown)>.wrap:not(.paper) p{color:var(--espresso)}
   <div class="vbox">
     <video id="ov" playsinline webkit-playsinline preload="auto" poster="media/ouverture-poster.jpg?v=4"><source src="media/ouverture.mp4?v=4" type="video/mp4"><source src="media/ouverture.webm?v=4" type="video/webm"></video>
     <div class="poster"></div>
-  </div>
-  <div class="veil"></div>
-  <div class="reveal" aria-hidden="true">
-    <img class="rlogo" src="img/logo-mariage.png" alt="Logo du mariage de Prunelle et Jean-Louis" width="618" height="900">
-    <div class="rinv">Vous êtes invités au mariage de</div>
-    <div class="rn">Prunelle &amp; Jean-Louis</div>
-    <div class="rl">24 · 04 · 2027</div>
+    <div class="veil"></div>
+    <div class="card" aria-hidden="true"><div class="card-in">
+      <img class="rlogo" src="img/logo-mariage.png" alt="" width="618" height="900">
+      <div class="rinv">Vous êtes invités au mariage de</div>
+      <div class="rn"><span>Prunelle</span><span class="ramp">&amp;</span><span>Jean-Louis</span></div>
+      <div class="rl">24 · 04 · 2027</div>
+    </div></div>
+    <div class="pocket"></div>
   </div>
   <div class="hint">Touchez pour ouvrir<svg viewBox="0 0 14 14" aria-hidden="true"><path d="M3 5l4 4 4-4"/></svg></div>
   <button id="skip">Passer</button>
@@ -629,8 +654,9 @@ function enterSite(ok,fast){
   if(fast){intro.classList.add('gone');document.body.classList.remove('locked','pre');if(ok)startMusic();setTimeout(()=>intro.remove(),1300);return}
   // la lumière crème monte du fond de l'enveloppe, le monogramme apparaît, puis le site
   intro.classList.add('end');if(ok)S.shimmer();
-  setTimeout(()=>{intro.classList.add('gone');document.body.classList.remove('locked','pre');if(ok){S.bells();setTimeout(startMusic,2000)}},3300);
-  setTimeout(()=>{try{ov.pause()}catch(_){}intro.remove()},4500);
+  let left=false;const leave=()=>{if(left)return;left=true;intro.classList.add('gone');document.body.classList.remove('locked','pre');if(ok){S.bells();setTimeout(startMusic,2000)}setTimeout(()=>{try{ov.pause()}catch(_){}intro.remove()},1200)};
+  const lt=setTimeout(leave,5400);
+  setTimeout(()=>intro.addEventListener('click',()=>{clearTimeout(lt);leave()}),3200); // toucher la carte pour entrer
 }
 function openInv(){
   if(opened)return;opened=true;const ok=audio();
