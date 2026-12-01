@@ -1,4 +1,4 @@
-# Mariage de Jean-Louis & Prunelle
+# Mariage de Prunelle & Jean-Louis
 
 Site d'invitation (24 avril 2027 · Les Jardins de Joséphine, Évreux).
 
