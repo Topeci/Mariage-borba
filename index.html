@@ -65,8 +65,10 @@ body.pre .topnav{opacity:0}
 @media (prefers-reduced-motion:reduce){.hero .arch,.hero .hero-txt>*,.topnav{transition:opacity .6s ease!important;transform:none!important;filter:none!important}}
 </style>
 <title>Prunelle & Jean-Louis</title>
-<link rel="preload" as="image" href="media/ouverture-poster.jpg?v=3">
+<link rel="preload" as="image" href="media/ouverture-poster.jpg?v=4">
 <link rel="preload" as="image" href="img/logo-mariage.png">
+<link rel="preload" as="image" href="img/fleur-1.png">
+<link rel="preload" as="image" href="img/fleur-2.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mrs+Saint+Delafield&family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Jost:wght@300;400;500&display=swap">
 <style>
@@ -99,16 +101,16 @@ button{font:inherit;cursor:pointer}
 /* ================= OUVERTURE : vidéo de l'enveloppe, puis transition lumineuse vers le site ================= */
 #intro{position:fixed;inset:0;z-index:30;overflow:hidden;background:#efe8dc;cursor:pointer;transition:opacity 1s ease}
 #intro.gone{opacity:0;pointer-events:none}
-#intro::before{content:"";position:absolute;inset:-60px;background:url(media/ouverture-poster.jpg?v=3) center/cover;filter:blur(26px) brightness(1.03);opacity:.85}
+#intro::before{content:"";position:absolute;inset:-60px;background:url(media/ouverture-poster.jpg?v=4) center/cover;filter:blur(26px) brightness(1.03);opacity:.85}
 .vbox{position:absolute;left:50%;top:50%;width:max(100vw,56.25vh);height:max(177.78vw,100vh);transform:translate(-50%,-50%);transition:transform 2.6s cubic-bezier(.3,0,.2,1)}
 @media (min-aspect-ratio:2/3){.vbox{height:100vh;width:56.25vh;box-shadow:0 0 70px rgba(80,60,35,.28)}}
 .vbox video,.vbox .poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
-.vbox .poster{background:url(media/ouverture-poster.jpg?v=3) center/cover;transition:opacity .25s}
+.vbox .poster{background:url(media/ouverture-poster.jpg?v=4) center/cover;transition:opacity .25s}
 .playing .vbox .poster{opacity:0}
 .end .vbox{transform:translate(-50%,-50%) scale(1.12)}
 /* voile de lumière crème qui part du centre */
 .veil{position:absolute;inset:0;pointer-events:none;opacity:0;background:radial-gradient(ellipse 60% 45% at 50% 52%,#fffdf7 0%,rgba(251,246,234,.96) 38%,rgba(246,238,222,.75) 62%,rgba(240,230,210,0) 100%);transform:scale(.6);transition:opacity 1s ease,transform 1.8s cubic-bezier(.2,.7,.2,1)}
-.end .veil{opacity:1;transform:scale(1.6)}
+.end .veil{opacity:.9;transform:scale(1.2)}
 .reveal{position:absolute;left:50%;top:50%;transform:translate(-50%,-46%);text-align:center;opacity:0;pointer-events:none;transition:opacity .9s ease .35s,transform 1.4s cubic-bezier(.2,.7,.2,1) .35s;width:min(86vw,520px)}
 .end .reveal{opacity:1;transform:translate(-50%,-50%)}
 .reveal .rb{font-family:var(--script);font-size:clamp(54px,15vw,96px);line-height:1;color:var(--espresso)}
@@ -311,6 +313,19 @@ section:not(.dark):not(.cdown)>.wrap:not(.paper) p{color:var(--espresso)}
 .rmono{top:-36px!important;line-height:0!important;padding:0 12px!important}.rmono img{display:block;height:64px;width:auto}
 .fin-logo{display:block;width:clamp(110px,30vw,150px);height:auto;margin:0 auto 14px}
 .paper{background:#fffefa!important}
+
+/* ===== Écran d'invitation : branches fleuries du logo, au trait ===== */
+.sprig{position:absolute;z-index:2;pointer-events:none;opacity:0;width:clamp(130px,36vw,230px);transition:opacity 1.8s ease .45s,transform 2.4s cubic-bezier(.2,.7,.2,1) .45s}
+.sprig img{display:block;width:100%;height:auto}
+.sprig.tr{top:calc(env(safe-area-inset-top,0px) + 6px);right:-8px;transform:translate(18px,-18px) rotate(6deg)}
+.sprig.bl{bottom:calc(env(safe-area-inset-bottom,0px) + 6px);left:-8px;transform:translate(-18px,18px) rotate(6deg)}
+.sprig.tl,.sprig.br{width:clamp(95px,26vw,165px)}
+.sprig.tl{top:calc(env(safe-area-inset-top,0px) + 4px);left:-10px;transform:translate(-14px,-14px) rotate(-6deg)}
+.sprig.br{bottom:calc(env(safe-area-inset-bottom,0px) + 4px);right:-10px;transform:translate(14px,14px) rotate(-6deg)}
+.sprig.tl img,.sprig.br img{transform:scaleX(-1)}
+.end .sprig{transform:none}
+.end .sprig.tr,.end .sprig.bl{opacity:.62}
+.end .sprig.tl,.end .sprig.br{opacity:.38}
 </style>
 </head>
 <body>
@@ -319,10 +334,14 @@ section:not(.dark):not(.cdown)>.wrap:not(.paper) p{color:var(--espresso)}
 <!-- ================= OUVERTURE ================= -->
 <div id="intro" role="button" aria-label="Ouvrir l'invitation" tabindex="0">
   <div class="vbox">
-    <video id="ov" playsinline webkit-playsinline preload="auto" poster="media/ouverture-poster.jpg?v=3"><source src="media/ouverture.mp4?v=3" type="video/mp4"><source src="media/ouverture.webm?v=3" type="video/webm"></video>
+    <video id="ov" playsinline webkit-playsinline preload="auto" poster="media/ouverture-poster.jpg?v=4"><source src="media/ouverture.mp4?v=4" type="video/mp4"><source src="media/ouverture.webm?v=4" type="video/webm"></video>
     <div class="poster"></div>
   </div>
   <div class="veil"></div>
+  <div class="sprig tr" aria-hidden="true"><img src="img/fleur-1.png" alt=""></div>
+  <div class="sprig bl" aria-hidden="true"><img src="img/fleur-2.png" alt=""></div>
+  <div class="sprig tl" aria-hidden="true"><img src="img/fleur-1.png" alt=""></div>
+  <div class="sprig br" aria-hidden="true"><img src="img/fleur-2.png" alt=""></div>
   <div class="reveal" aria-hidden="true">
     <img class="rlogo" src="img/logo-mariage.png" alt="Logo du mariage de Prunelle et Jean-Louis" width="618" height="900">
     <div class="rinv">Vous êtes invités au mariage de</div>
