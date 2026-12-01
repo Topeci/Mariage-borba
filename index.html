@@ -58,6 +58,8 @@
 .hero .hero-txt>*:nth-child(3){transition-delay:1.45s}
 .hero .hero-txt>*:nth-child(4){transition-delay:1.6s}
 .hero .hero-txt>*:nth-child(5){transition-delay:1.8s}
+.hero .arc-t,.hero .sub{transition:opacity 1.4s ease .9s,transform 1.6s cubic-bezier(.2,.7,.2,1) .9s}
+.pre .hero .arc-t,.pre .hero .sub{opacity:0}.pre .hero .sub{transform:translateY(8px)}
 body .topnav{transition:opacity 1.2s ease 1.8s,background .35s,box-shadow .35s}
 .pre .hero .arch{opacity:0;transform:scale(1.06);filter:blur(8px)}
 .pre .hero .hero-txt>*{opacity:0;transform:translateY(16px)}
@@ -381,6 +383,16 @@ section:not(.dark):not(.cdown)>.wrap:not(.paper) p{color:var(--espresso)}
 #music{background:rgba(95,112,88,.92)!important;border-color:rgba(253,251,246,.5)!important;color:#fdfbf6!important}
 @media (max-height:700px){.hero{padding-top:66px!important}.hero .arch{width:min(36vw,170px)!important;margin-bottom:12px}.hero h1 .s{font-size:clamp(40px,11.5vw,76px)}.hero .theme{margin-top:6px}.hero .date{margin-top:8px}.hero .btns{margin-top:14px}}
 @media (min-width:960px){.hero{gap:clamp(48px,7vw,110px)!important}.hero .arch{width:min(400px,32vw)!important;margin:0}.hero h1 .s{font-size:clamp(76px,7.4vw,118px);padding:0}.hero .btns{justify-content:flex-start}.hero h1 .amp{margin-left:.15em}}
+
+/* ===== Accueil : « Brooklyn Garden Romance » en arc au-dessus de la photo ===== */
+.hero-media{position:relative;display:flex;flex-direction:column;align-items:center;padding-top:clamp(20px,6vw,34px);margin-bottom:14px}
+.hero-media .arch{margin-bottom:0!important}
+.arc-t{position:absolute;left:50%;top:clamp(20px,6vw,34px);transform:translateX(-50%);width:min(52vw,250px);height:auto;overflow:visible;pointer-events:none}
+.arc-t text{font-family:var(--lejour);font-size:7px;letter-spacing:.2em;fill:#6f5a45}
+.hero-media .sub{font-family:var(--lejour);font-size:clamp(12px,3.3vw,14px);letter-spacing:.2em;color:#6f5a45;margin-top:12px;text-transform:uppercase}
+.hero h1{margin-top:2px!important}
+@media (max-height:700px){.arc-t{width:min(36vw,170px)}.hero-media{margin-bottom:8px}.hero-media .sub{margin-top:8px}}
+@media (min-width:960px){.hero-media{padding-top:44px;margin:0}.arc-t{top:44px;width:min(400px,32vw)}.arc-t text{font-size:5.6px}.hero-media .sub{font-size:15px;margin-top:16px}}
 </style>
 </head>
 <body>
@@ -410,11 +422,13 @@ section:not(.dark):not(.cdown)>.wrap:not(.paper) p{color:var(--espresso)}
 <nav class="topnav" id="topnav"><a class="brand" href="#top" aria-label="Accueil"><img src="img/logo-mariage-s.png" alt="" width="110" height="160"></a><div class="links"><a href="#histoire">Histoire</a><a href="#jourj">Programme</a><a href="#rsvp">Réponse</a></div></nav>
 <main id="top">
   <header class="hero">
-    <div class="arch"><img src="img/couple-colonne.jpg" alt="Prunelle et Jean-Louis" width="1000" height="1499" fetchpriority="high"></div>
+    <div class="hero-media">
+      <svg class="arc-t" viewBox="0 0 100 133.33" aria-hidden="true"><path id="arcp" d="M -8 50 A 58 58 0 0 1 108 50" fill="none"/><text><textPath href="#arcp" startOffset="50%" text-anchor="middle">BROOKLYN GARDEN ROMANCE</textPath></text></svg>
+      <div class="arch"><img src="img/couple-colonne.jpg" alt="Prunelle et Jean-Louis" width="1000" height="1499" fetchpriority="high"></div>
+      <div class="sub">A Love Story from Abidjan</div>
+    </div>
     <div class="hero-txt">
-    <div class="label">Le mariage de</div>
     <h1><span class="s">Prunelle</span><span class="amp">&amp;</span><span class="s">Jean-Louis</span></h1>
-    <div class="theme">A Love Story from Abidjan</div>
     <div class="date">24 · 04 · 2027</div>
     <div class="place">Les Jardins de Joséphine, Évreux</div>
     <div class="btns"><a class="btn solid" href="#rsvp">Je réponds</a><a class="btn" id="cal" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="3" width="12" height="11" rx="1.5"/><path d="M2 6.5h12M5.5 1.5v3M10.5 1.5v3"/></svg>Agenda</a></div>
