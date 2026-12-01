@@ -49,6 +49,20 @@
 .route-info svg{flex:none;width:26px;height:26px;stroke:#5f7a5c;fill:none;stroke-width:1.5;stroke-linejoin:round;margin-top:2px}
 .route-info b{display:block;font-family:var(--sans);font-weight:500;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:#3f5a3d}
 .route-info span{display:block;font-size:15px;color:#4a3d32;margin-top:4px;line-height:1.5}
+
+/* ===== Arrivée sur l'accueil : révélation douce, sans pétales ===== */
+.hero .arch{transition:opacity 1.6s ease .4s,transform 2.4s cubic-bezier(.2,.7,.2,1) .4s,filter 1.8s ease .4s}
+.hero .hero-txt>*{transition:opacity 1.1s ease,transform 1.3s cubic-bezier(.2,.7,.2,1)}
+.hero .hero-txt>*:nth-child(1){transition-delay:1s}
+.hero .hero-txt>*:nth-child(2){transition-delay:1.2s}
+.hero .hero-txt>*:nth-child(3){transition-delay:1.45s}
+.hero .hero-txt>*:nth-child(4){transition-delay:1.6s}
+.hero .hero-txt>*:nth-child(5){transition-delay:1.8s}
+body .topnav{transition:opacity 1.2s ease 1.8s,background .35s,box-shadow .35s}
+.pre .hero .arch{opacity:0;transform:scale(1.06);filter:blur(8px)}
+.pre .hero .hero-txt>*{opacity:0;transform:translateY(16px)}
+body.pre .topnav{opacity:0}
+@media (prefers-reduced-motion:reduce){.hero .arch,.hero .hero-txt>*,.topnav{transition:opacity .6s ease!important;transform:none!important;filter:none!important}}
 </style>
 <title>Prunelle & Jean-Louis</title>
 <link rel="preload" as="image" href="media/ouverture-poster.jpg?v=3">
@@ -600,14 +614,14 @@ document.getElementById('music').onclick=function(){if(!ac)return;playing=!playi
 
 /* ============ Scénario d'ouverture : vidéo, puis transition vers le site ============ */
 const intro=document.getElementById('intro'),flash=document.getElementById('flash'),ov=document.getElementById('ov');
-document.body.classList.add('locked');
+document.body.classList.add('locked','pre');
 let opened=false,ended=false;
 function enterSite(ok,fast){
   if(ended)return;ended=true;
-  if(fast){intro.classList.add('gone');document.body.classList.remove('locked');startFlowers();if(ok)startMusic();setTimeout(()=>intro.remove(),1300);return}
+  if(fast){intro.classList.add('gone');document.body.classList.remove('locked','pre');if(ok)startMusic();setTimeout(()=>intro.remove(),1300);return}
   // la lumière crème monte du fond de l'enveloppe, le monogramme apparaît, puis le site
   intro.classList.add('end');if(ok)S.shimmer();
-  setTimeout(()=>{intro.classList.add('gone');document.body.classList.remove('locked');startFlowers();if(ok){S.bells();setTimeout(startMusic,2000)}},3300);
+  setTimeout(()=>{intro.classList.add('gone');document.body.classList.remove('locked','pre');if(ok){S.bells();setTimeout(startMusic,2000)}},3300);
   setTimeout(()=>{try{ov.pause()}catch(_){}intro.remove()},4500);
 }
 function openInv(){
