@@ -4,7 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="description" content="Jean-Louis & Prunelle se marient le 24 avril 2027 aux Jardins de Joséphine, Évreux.">
-<style>[hidden]{display:none!important}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}
+<style>
+@font-face{font-family:"Le Jour Serif";src:url(fonts/le-jour-serif.woff) format("woff");font-weight:400;font-style:normal;font-display:swap}[hidden]{display:none!important}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}
 /* histoire : citation */
 .story .quote{font-family:var(--didone);font-style:italic;font-size:clamp(22px,5.6vw,30px);line-height:1.3;color:var(--espresso);margin:6px 0 14px}
 .story .ph img[src*="bisou"],.story .ph img[src*="studio"]{transform:none}
@@ -53,10 +54,11 @@
 <link rel="preload" as="image" href="media/ouverture-poster.jpg?v=3">
 <link rel="preload" as="image" href="img/logo-mariage.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Jost:wght@300;400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mrs+Saint+Delafield&family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Jost:wght@300;400;500&display=swap">
 <style>
 /* Layout : vidéo d'ouverture de l'enveloppe → lumière crème et monogramme → faire-part éditorial sur fond crème en dégradé, compte à rebours sur photo, parcours du jour J avec une rose */
 :root{
+  --calli:"Mrs Saint Delafield",cursive; --lejour:"Le Jour Serif",Georgia,serif;
   --white:#fdfbf6; --ivory:#f4efe4; --sand:#ece3c9; --champagne:#cdb689; --caramel:#9a8466; --brown:#6e5a4b; --espresso:#3f362e; --sage:#5f7a5c; --sage-d:#4e6650; --taupe:#ad9a86; --gold:#c2a35f;
   --script:"Playfair Display",Georgia,"Times New Roman",serif;
   --didone:"Playfair Display",Georgia,"Times New Roman",serif; --blush:#d9a69c;
@@ -100,7 +102,7 @@ button{font:inherit;cursor:pointer}
 .reveal .rlogo{display:block;width:clamp(150px,44vw,230px);height:auto;margin:0 auto 6px;transform:scale(.94);transition:transform 1.8s cubic-bezier(.2,.7,.2,1) .35s}
 .end .reveal .rlogo{transform:scale(1)}
 .end #skip{opacity:0;pointer-events:none;transition:opacity .4s}
-.reveal .rn{font-family:var(--script);font-style:italic;font-size:clamp(20px,5.4vw,30px);margin-top:10px;color:#6f5a45}
+.reveal .rn{font-family:var(--calli);font-style:normal;font-size:clamp(36px,9.6vw,50px);line-height:1.1;margin-top:6px;color:#6f5a45}
 .reveal .rl{font-family:var(--sans);font-size:11px;letter-spacing:.34em;text-transform:uppercase;color:#ad957b;margin-top:14px}
 .gold{background:linear-gradient(120deg,#9c7a35 0%,#d9bc76 28%,#a8843c 50%,#ecd391 72%,#a07a32 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
 .hint{position:absolute;left:0;right:0;top:calc(env(safe-area-inset-top,0px) + 30vh);text-align:center;color:#8a7458;font-family:var(--sans);font-size:11px;letter-spacing:.34em;text-transform:uppercase;font-weight:500;z-index:9;transition:opacity .5s;animation:breathe 2.4s ease-in-out infinite;pointer-events:none;text-shadow:0 1px 8px rgba(255,250,240,.9)}
