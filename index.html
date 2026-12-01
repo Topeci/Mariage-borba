@@ -474,6 +474,12 @@ section:not(.dark):not(.cdown)>.wrap:not(.paper) p{color:var(--espresso)}
   .cdown .cd-txt{margin-top:18px!important}
   .cdown .countdown{width:100%}
 }
+
+/* ===== Les deux photos du couple, en tirages photo, juste après « Le grand jour » ===== */
+.moments{padding:clamp(44px,9vw,90px) 18px clamp(56px,10vw,100px);background:transparent}
+.moments .ph img{transform:none}
+.moments .duo{max-width:720px;margin:0 auto;gap:clamp(12px,3.5vw,34px)}
+@media (min-width:960px){.moments .duo{max-width:860px}}
 </style>
 </head>
 <body>
@@ -500,7 +506,7 @@ section:not(.dark):not(.cdown)>.wrap:not(.paper) p{color:var(--espresso)}
 <canvas id="fx" aria-hidden="true"></canvas>
 
 <!-- ================= SITE ================= -->
-<nav class="topnav" id="topnav"><a class="brand" href="#top" aria-label="Accueil"><img src="img/logo-mariage-s.png" alt="" width="110" height="160"></a><div class="links"><a href="#histoire">Histoire</a><a href="#jourj">Programme</a><a href="#rsvp">Réponse</a></div></nav>
+<nav class="topnav" id="topnav"><a class="brand" href="#top" aria-label="Accueil"><img src="img/logo-mariage-s.png" alt="" width="110" height="160"></a><div class="links"><a href="#lieu">Lieu</a><a href="#jourj">Programme</a><a href="#rsvp">Réponse</a></div></nav>
 <main id="top">
   <header class="hero">
     <div class="hero-media">
@@ -528,22 +534,16 @@ section:not(.dark):not(.cdown)>.wrap:not(.paper) p{color:var(--espresso)}
     </div>
   </section>
 
-  <section id="histoire" class="story">
-    <div class="wrap paper">
-      <div class="chap label">Chapitre I</div>
-      <h2><span class="s">Notre histoire</span></h2>
-      <p class="quote">Les plus belles histoires ne se racontent pas, elles se vivent.</p>
-      <p>Et puisque la nôtre mérite une belle fête, rendez-vous le <b>24 avril 2027</b> pour écrire la suite avec nous&nbsp;!</p>
-      <div class="duo">
+  <section class="moments" id="moments" aria-label="Photos du couple">
+    <div class="duo">
         <figure class="ph ph-l"><div style="overflow:hidden"><img src="img/couple-bisou.jpg" alt="Jean-Louis embrasse le front de Prunelle" width="900" height="1350" loading="lazy" style="object-position:50% 45%"></div></figure>
         <figure class="ph ph-r"><div style="overflow:hidden"><img src="img/couple-studio.jpg" alt="Prunelle et Jean-Louis en studio" width="900" height="1125" loading="lazy" style="object-position:50% 20%"></div></figure>
       </div>
-    </div>
   </section>
 
   <section class="dark" id="jourj">
     <div class="wrap">
-      <div class="chap label">Chapitre II</div>
+      <div class="chap label">Chapitre I</div>
       <h2><span class="s">Le jour J</span></h2>
       <p class="route-hint">Faites défiler, la rose vous guide</p>
       <div class="route" id="route">
@@ -560,7 +560,7 @@ section:not(.dark):not(.cdown)>.wrap:not(.paper) p{color:var(--espresso)}
 
   <section id="lieu">
     <div class="wrap paper">
-      <div class="chap label">Chapitre III</div>
+      <div class="chap label">Chapitre II</div>
       <h2><span class="s">Le lieu</span></h2>
       <svg class="stamp" viewBox="0 0 150 150" aria-hidden="true">
         <defs><path id="circ" d="M75 75 m-56 0 a56 56 0 1 1 112 0 a56 56 0 1 1 -112 0"/></defs>
@@ -609,7 +609,7 @@ section:not(.dark):not(.cdown)>.wrap:not(.paper) p{color:var(--espresso)}
 
   <section id="tenue">
     <div class="wrap">
-      <div class="chap label">Chapitre IV</div>
+      <div class="chap label">Chapitre III</div>
       <h2><span class="s">Dress code</span></h2>
       <p>Élégance naturelle, dans les tons de notre journée : vert sauge, taupe, beige, sable doré et crème, avec une touche d'or.</p>
       <div class="swatches">
@@ -624,7 +624,7 @@ section:not(.dark):not(.cdown)>.wrap:not(.paper) p{color:var(--espresso)}
 
   <section>
     <div class="wrap paper">
-      <div class="chap label">Chapitre V</div>
+      <div class="chap label">Chapitre IV</div>
       <h2><span class="s">Questions</span></h2>
       <div class="faq">
         <details><summary>Les enfants sont-ils invités ?</summary><p>Votre invitation indique le nom de chaque invité attendu. En cas de doute, demandez aux mariés.</p></details>
@@ -647,7 +647,7 @@ section:not(.dark):not(.cdown)>.wrap:not(.paper) p{color:var(--espresso)}
 
   <section class="dark" id="rsvp">
     <div class="wrap"><div class="rframe"><svg class="co tl" viewBox="0 0 60 60" aria-hidden="true"><path d="M2 58V20C2 10 10 2 20 2h38" fill="none" stroke="currentColor" stroke-width=".9"/><path d="M8 58V24c0-9 7-16 16-16h34" fill="none" stroke="currentColor" stroke-width=".5" opacity=".7"/><path d="M14 30c4-8 10-12 18-14-6 5-10 10-12 17-2-1-4-2-6-3z" fill="currentColor" opacity=".8"/><circle cx="8" cy="8" r="2" fill="currentColor"/></svg><svg class="co tr" viewBox="0 0 60 60" aria-hidden="true"><path d="M2 58V20C2 10 10 2 20 2h38" fill="none" stroke="currentColor" stroke-width=".9"/><path d="M8 58V24c0-9 7-16 16-16h34" fill="none" stroke="currentColor" stroke-width=".5" opacity=".7"/><path d="M14 30c4-8 10-12 18-14-6 5-10 10-12 17-2-1-4-2-6-3z" fill="currentColor" opacity=".8"/><circle cx="8" cy="8" r="2" fill="currentColor"/></svg><svg class="co bl" viewBox="0 0 60 60" aria-hidden="true"><path d="M2 58V20C2 10 10 2 20 2h38" fill="none" stroke="currentColor" stroke-width=".9"/><path d="M8 58V24c0-9 7-16 16-16h34" fill="none" stroke="currentColor" stroke-width=".5" opacity=".7"/><path d="M14 30c4-8 10-12 18-14-6 5-10 10-12 17-2-1-4-2-6-3z" fill="currentColor" opacity=".8"/><circle cx="8" cy="8" r="2" fill="currentColor"/></svg><svg class="co br" viewBox="0 0 60 60" aria-hidden="true"><path d="M2 58V20C2 10 10 2 20 2h38" fill="none" stroke="currentColor" stroke-width=".9"/><path d="M8 58V24c0-9 7-16 16-16h34" fill="none" stroke="currentColor" stroke-width=".5" opacity=".7"/><path d="M14 30c4-8 10-12 18-14-6 5-10 10-12 17-2-1-4-2-6-3z" fill="currentColor" opacity=".8"/><circle cx="8" cy="8" r="2" fill="currentColor"/></svg><div class="rmono"><img src="img/logo-mariage-creme.png" alt="" width="618" height="900"></div>
-      <div class="chap label">Chapitre VI</div>
+      <div class="chap label">Chapitre V</div>
       <h2><span class="s">Votre réponse</span></h2>
       <p style="color:var(--sand)">Avant le 1er mars 2027</p>
       <form id="f" class="f">
@@ -674,7 +674,7 @@ section:not(.dark):not(.cdown)>.wrap:not(.paper) p{color:var(--espresso)}
 
   <section id="matable">
     <div class="wrap paper">
-      <div class="chap label">Chapitre VII</div>
+      <div class="chap label">Chapitre VI</div>
       <h2><span class="s">Trouver ma table</span></h2>
       <p>Tapez votre nom pour découvrir votre table et votre place.</p>
       <form id="ff" class="find"><input type="text" id="fnom" placeholder="Votre nom" aria-label="Votre nom" required><button class="btn solid" type="submit">Chercher</button></form>
