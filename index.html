@@ -50,7 +50,7 @@
 .route-info span{display:block;font-size:15px;color:#4a3d32;margin-top:4px;line-height:1.5}
 </style>
 <title>Jean-Louis & Prunelle</title>
-<link rel="preload" as="image" href="media/ouverture-poster.jpg?v=2">
+<link rel="preload" as="image" href="media/ouverture-poster.jpg?v=3">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Jost:wght@300;400;500&display=swap">
 <style>
@@ -82,11 +82,11 @@ button{font:inherit;cursor:pointer}
 /* ================= OUVERTURE : vidéo de l'enveloppe, puis transition lumineuse vers le site ================= */
 #intro{position:fixed;inset:0;z-index:30;overflow:hidden;background:#efe8dc;cursor:pointer;transition:opacity 1s ease}
 #intro.gone{opacity:0;pointer-events:none}
-#intro::before{content:"";position:absolute;inset:-60px;background:url(media/ouverture-poster.jpg?v=2) center/cover;filter:blur(26px) brightness(1.03);opacity:.85}
+#intro::before{content:"";position:absolute;inset:-60px;background:url(media/ouverture-poster.jpg?v=3) center/cover;filter:blur(26px) brightness(1.03);opacity:.85}
 .vbox{position:absolute;left:50%;top:50%;width:max(100vw,56.25vh);height:max(177.78vw,100vh);transform:translate(-50%,-50%);transition:transform 2.6s cubic-bezier(.3,0,.2,1)}
 @media (min-aspect-ratio:2/3){.vbox{height:100vh;width:56.25vh;box-shadow:0 0 70px rgba(80,60,35,.28)}}
 .vbox video,.vbox .poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
-.vbox .poster{background:url(media/ouverture-poster.jpg?v=2) center/cover;transition:opacity .25s}
+.vbox .poster{background:url(media/ouverture-poster.jpg?v=3) center/cover;transition:opacity .25s}
 .playing .vbox .poster{opacity:0}
 .end .vbox{transform:translate(-50%,-50%) scale(1.12)}
 /* voile de lumière crème qui part du centre */
@@ -292,7 +292,7 @@ section:not(.dark):not(.cdown)>.wrap:not(.paper) p{color:var(--espresso)}
 <!-- ================= OUVERTURE ================= -->
 <div id="intro" role="button" aria-label="Ouvrir l'invitation" tabindex="0">
   <div class="vbox">
-    <video id="ov" playsinline webkit-playsinline preload="auto" poster="media/ouverture-poster.jpg?v=2"><source src="media/ouverture.mp4?v=2" type="video/mp4"><source src="media/ouverture.webm?v=2" type="video/webm"></video>
+    <video id="ov" playsinline webkit-playsinline preload="auto" poster="media/ouverture-poster.jpg?v=3"><source src="media/ouverture.mp4?v=3" type="video/mp4"><source src="media/ouverture.webm?v=3" type="video/webm"></video>
     <div class="poster"></div>
   </div>
   <div class="veil"></div>
