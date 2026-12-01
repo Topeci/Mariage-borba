@@ -99,7 +99,7 @@ button{font:inherit;cursor:pointer}
 .end .reveal{opacity:1;transform:translate(-50%,-50%)}
 .reveal .rb{font-family:var(--script);font-size:clamp(54px,15vw,96px);line-height:1;color:var(--espresso)}
 .reveal .rb .hrt{width:.55em;height:.55em}
-.reveal .rlogo{display:block;width:clamp(150px,44vw,230px);height:auto;margin:0 auto clamp(22px,6vw,34px);transform:scale(.94);transition:transform 1.8s cubic-bezier(.2,.7,.2,1) .35s}
+.reveal .rlogo{display:block;width:clamp(112px,31vw,165px);height:auto;margin:0 auto clamp(20px,5.5vw,30px);transform:scale(.94);transition:transform 1.8s cubic-bezier(.2,.7,.2,1) .35s}
 .end .reveal .rlogo{transform:scale(1)}
 .end #skip{opacity:0;pointer-events:none;transition:opacity .4s}
 .reveal .rinv{font-family:var(--sans);font-size:clamp(11.5px,3.2vw,13px);font-weight:500;letter-spacing:.28em;text-transform:uppercase;color:#5f7058;line-height:1.7;text-wrap:balance}
@@ -607,8 +607,8 @@ function enterSite(ok,fast){
   if(fast){intro.classList.add('gone');document.body.classList.remove('locked');startFlowers();if(ok)startMusic();setTimeout(()=>intro.remove(),1300);return}
   // la lumière crème monte du fond de l'enveloppe, le monogramme apparaît, puis le site
   intro.classList.add('end');if(ok)S.shimmer();
-  setTimeout(()=>{intro.classList.add('gone');document.body.classList.remove('locked');startFlowers();if(ok){S.bells();setTimeout(startMusic,2000)}},1900);
-  setTimeout(()=>{try{ov.pause()}catch(_){}intro.remove()},3100);
+  setTimeout(()=>{intro.classList.add('gone');document.body.classList.remove('locked');startFlowers();if(ok){S.bells();setTimeout(startMusic,2000)}},3300);
+  setTimeout(()=>{try{ov.pause()}catch(_){}intro.remove()},4500);
 }
 function openInv(){
   if(opened)return;opened=true;const ok=audio();
