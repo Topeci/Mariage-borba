@@ -464,7 +464,9 @@ section:not(.dark):not(.cdown)>.wrap:not(.paper) p{color:var(--espresso)}
 .cdown .cd-title{margin:0!important}
 .cdown .cd-title{line-height:1.05!important}
 .cdown .cd-logo{height:clamp(44px,11.5vw,60px)!important;margin:2px auto 0!important}
-.cdown .cd-txt{margin-top:calc(9vw + 161.2vw * .47 - 4vw - 1.05 * clamp(46px,13vw,84px) - clamp(44px,11.5vw,60px) - 2px)!important}
+.cdown .cd-txt{margin-top:calc(9vw + 161.2vw * .47 - 4vw - 1.05 * clamp(46px,13vw,84px) - clamp(44px,11.5vw,60px) - 2px - var(--th,0px))!important}
+.cdown{--th:58px}
+@media (min-width:960px){.cdown{--th:0px}}
 @media (min-width:600px) and (max-width:959px){.cdown{background-size:100% auto!important}}
 /* ordinateur : photo à gauche, texte à droite, rien par-dessus les visages */
 @media (min-width:960px){
@@ -541,6 +543,12 @@ section:not(.dark):not(.cdown)>.wrap:not(.paper) p{color:var(--espresso)}
 
 #lieu{padding-top:clamp(8px,3vw,28px)!important}
 #jourj{padding-bottom:clamp(20px,5vw,48px)!important}
+
+/* accueil : plus de titre en arc ni de ligne sous la photo */
+.hero-media{padding-top:0!important}
+/* « Le grand jour » : le thème du mariage, discret, sous le logo */
+.cdown .cd-theme{height:48px;box-sizing:border-box;font-family:var(--lejour);text-transform:uppercase;color:rgba(237,227,200,.9);font-size:clamp(11px,3vw,13px);letter-spacing:.3em;line-height:1.9;margin-top:10px;text-align:center}
+.cdown .cd-theme span{display:block;font-size:.82em;letter-spacing:.26em;color:rgba(237,227,200,.7)}
 </style>
 </head>
 <body>
@@ -571,9 +579,7 @@ section:not(.dark):not(.cdown)>.wrap:not(.paper) p{color:var(--espresso)}
 <main id="top">
   <header class="hero">
     <div class="hero-media">
-      <svg class="arc-t" viewBox="0 0 100 133.33" aria-hidden="true"><path id="arcp" d="M -8 50 A 58 58 0 0 1 108 50" fill="none"/><text><textPath href="#arcp" startOffset="50%" text-anchor="middle">BROOKLYN GARDEN ROMANCE</textPath></text></svg>
       <div class="arch"><img src="img/couple-accueil.jpg" alt="Prunelle et Jean-Louis" width="1000" height="1499" fetchpriority="high"></div>
-      <div class="sub">A Love Story from Abidjan</div>
     </div>
     <div class="hero-txt">
     <h1 class="names"><span class="fitl"><span class="s">Prunelle</span> <span class="amp">&amp;</span> <span class="s">Jean-Louis</span></span></h1>
@@ -586,6 +592,7 @@ section:not(.dark):not(.cdown)>.wrap:not(.paper) p{color:var(--espresso)}
   <section class="cdown" id="compte">
     <h2 class="cd-title">Le grand jour</h2>
     <img class="cd-logo" src="img/logo-mariage-creme.png" alt="" aria-hidden="true" width="618" height="900" loading="lazy">
+    <div class="cd-theme">Brooklyn Garden Romance<span>A Love Story from Abidjan</span></div>
     <p class="cd-txt">Les plus belles histoires ne se racontent pas, elles se vivent.<br>Et puisque la nôtre mérite une belle fête, rendez-vous le 24&nbsp;avril&nbsp;2027 pour écrire la suite avec nous&nbsp;!</p>
     <div class="countdown" aria-label="Compte à rebours jusqu'au mariage">
       <div class="cd"><b id="cd-d">00</b><small>Jours</small></div>
