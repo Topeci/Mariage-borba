@@ -567,6 +567,13 @@ section:not(.dark):not(.cdown)>.wrap:not(.paper) p{color:var(--espresso)}
 .moments>*{position:relative;z-index:1}
 #jourj{margin-top:-1px}
 @media (min-width:960px){.cdown::after{height:200px}}
+
+/* ===== Ouverture : l'enveloppe posée sur du papier cartonné vert sauge ===== */
+#intro{background:#5f7058 url(img/papier-vert.jpg) 0 0/420px repeat!important}
+#intro::before{display:none!important}
+.vbox{width:min(84vw,calc(84vh * .5625))!important;height:auto!important;aspect-ratio:9/16;border-radius:3px;
+  box-shadow:0 1px 0 rgba(255,255,255,.25) inset,0 2px 4px rgba(20,28,18,.25),0 22px 46px -14px rgba(20,28,18,.55)!important;overflow:hidden}
+.vbox video{border-radius:3px}
 </style>
 </head>
 <body>
