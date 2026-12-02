@@ -553,6 +553,26 @@ section:not(.dark):not(.cdown)>.wrap:not(.paper) p{color:var(--espresso)}
 /* thème plus lisible sur la photo */
 .cdown .cd-theme{color:#fdfbf6!important;font-size:clamp(12px,3.3vw,14px)!important;font-weight:400;text-shadow:0 1px 2px rgba(20,16,12,.75),0 0 12px rgba(20,16,12,.55)}
 .cdown .cd-theme span{color:#ede3c8!important;font-size:.86em!important}
+
+/* ===== Transitions fondues entre les sections ===== */
+.cdown,#jourj,#lieu,.moments{position:relative;isolation:isolate}
+.cdown>*,#jourj>*,#lieu>*{position:relative;z-index:1}
+/* compte à rebours → photos : la photo sombre se fond dans le crème */
+.cdown{padding-bottom:calc(64px + 110px)!important}
+.cdown::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:170px;z-index:0;pointer-events:none;
+  background:linear-gradient(180deg,rgba(250,247,240,0) 0%,rgba(250,247,240,.35) 40%,rgba(250,247,240,.8) 72%,#faf7f0 100%)}
+/* photos → programme : le crème glisse doucement vers le vert */
+.moments{padding-bottom:calc(clamp(40px,8vw,80px) + 150px)!important}
+.moments>*{position:relative;z-index:1}
+.moments::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:170px;z-index:0;pointer-events:none;
+  background:linear-gradient(180deg,rgba(95,112,88,0) 0%,rgba(95,112,88,.2) 35%,rgba(95,112,88,.65) 72%,#5f7058 100%)}
+#jourj{margin-top:-1px}
+#jourj::before{content:"";position:absolute;left:0;right:0;top:0;height:90px;z-index:0;pointer-events:none;background:linear-gradient(180deg,#5f7058,rgba(95,112,88,0))}
+/* chapitre II → suite : le vert se fond dans le crème */
+#lieu{padding-bottom:calc(clamp(40px,8vw,80px) + 140px)!important}
+#lieu::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:170px;z-index:0;pointer-events:none;
+  background:linear-gradient(180deg,rgba(250,247,240,0) 0%,rgba(250,247,240,.4) 45%,rgba(250,247,240,.85) 78%,#faf7f0 100%)}
+@media (min-width:960px){.cdown::after{height:200px}}
 </style>
 </head>
 <body>
