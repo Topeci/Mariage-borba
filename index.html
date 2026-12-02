@@ -665,10 +665,10 @@ section:not(.dark):not(.cdown)>.wrap:not(.paper) p{color:var(--espresso)}
         </li>
         <li class="stop">
           <div class="label">Vin d'honneur &amp; soirée · dès 14h30</div>
-          <p class="addr">Les Jardins de Joséphine<br>3 rue des Quinconces<br>27000 Évreux · Normandie</p>
+          <p class="addr">Les Jardins de Joséphine<br>3 rue du Domaine<br>27000 Évreux · Normandie</p>
           <div class="btns">
-            <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Les%20Jardins%20de%20Jos%C3%A9phine%203%20Rue%20des%20Quinconces%2027000%20%C3%89vreux" target="_blank" rel="noopener">Google Maps</a>
-            <a class="btn" href="https://waze.com/ul?q=3%20Rue%20des%20Quinconces%2027000%20Evreux&amp;navigate=yes" target="_blank" rel="noopener">Waze</a>
+            <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Les%20Jardins%20de%20Jos%C3%A9phine%203%20rue%20du%20Domaine%2027000%20%C3%89vreux" target="_blank" rel="noopener">Google Maps</a>
+            <a class="btn" href="https://waze.com/ul?q=3%20rue%20du%20Domaine%2027000%20Evreux&amp;navigate=yes" target="_blank" rel="noopener">Waze</a>
           </div>
         </li>
       </ol>
@@ -918,7 +918,7 @@ const T0=Date.UTC(2027,3,24,10,0,0);
 function tick(){let s=Math.max(0,Math.floor((T0-Date.now())/1000));const d=Math.floor(s/86400);s%=86400;const h=Math.floor(s/3600);s%=3600;const m=Math.floor(s/60);s%=60;
   [['d',d],['h',h],['m',m],['s',s]].forEach(([k,v])=>document.getElementById('cd-'+k).textContent=String(v).padStart(2,'0'))}
 tick();setInterval(tick,1000);
-document.getElementById('cal').href='https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent('Mariage de Prunelle & Jean-Louis')+'&dates=20270424T100000Z/20270425T020000Z&location='+encodeURIComponent('Mairie du 16e, 71 avenue Henri-Martin, Paris (12h) puis Les Jardins de Joséphine, 3 Rue des Quinconces, 27000 Évreux (16h)');
+document.getElementById('cal').href='https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent('Mariage de Prunelle & Jean-Louis')+'&dates=20270424T100000Z/20270425T020000Z&location='+encodeURIComponent('Mairie du 16e, 71 avenue Henri-Martin, Paris (12h) puis Les Jardins de Joséphine, 3 rue du Domaine, 27000 Évreux (14h30)');
 
 /* ============ RSVP → Google Sheet ============ */
 const API=window.SCRIPT_URL;
