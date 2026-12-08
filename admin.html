@@ -582,14 +582,14 @@ function renderCards(){const q=norm($('q').value);
   if(!D.reponses.length){$('cards').innerHTML='<div class="empty">Aucune réponse pour le moment.</div>';return}
   $('cards').innerHTML=list.map(r=>{const ps=D.personnes.filter(p=>p.reponseId===r.id);const d=r.date?new Date(r.date).toLocaleString('fr-FR',{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'}):'';
     return `<div class="card"><div class="h"><span class="n">${esc(r.nom)}</span><span class="pill ${r.presence==='oui'?'oui':'non'}">${r.presence==='oui'?'Présent':'Absent'}</span></div>
-    <div class="meta">${esc(d)}${r.presence==='oui'?' · '+esc(r.nb)+' pers.':''}</div>
+    <div class="meta">${esc(d)}${r.presence==='oui'?' · '+esc(r.nb)+' pers.'+(r.diner==='non'?' · sans dîner':r.diner==='oui'?' · dîner':''):''}</div>
     ${ps.length?`<p><b>Personnes :</b> ${ps.map(p=>esc(p.nom)+(p.table?` <span style="color:var(--caramel)">(${esc(T(p.table)?.nom||'')})</span>`:'')).join(', ')}</p>`:''}
     ${r.allergies?`<p><b>Allergies :</b> ${esc(r.allergies)}</p>`:''}${r.chanson?`<p><b>Chanson :</b> ${esc(r.chanson)}</p>`:''}${r.message?`<p><b>Mot :</b> ${esc(r.message)}</p>`:''}</div>`}).join('')}
 
 /* ---------- Export Excel (CSV) ---------- */
 function csv(name,rows){const s='﻿'+rows.map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(';')).join('\r\n');
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([s],{type:'text/csv;charset=utf-8'}));a.download=name;document.body.appendChild(a);a.click();a.remove()}
-$('exp-rep').onclick=()=>csv('reponses-mariage.csv',[['Date','Nom','Présence','Personnes','Noms','Allergies','Chanson','Message'],...D.reponses.map(r=>[r.date?new Date(r.date).toLocaleString('fr-FR'):'',r.nom,r.presence,r.nb,D.personnes.filter(p=>p.reponseId===r.id).map(p=>p.nom).join(', '),r.allergies,r.chanson,r.message])]);
+$('exp-rep').onclick=()=>csv('reponses-mariage.csv',[['Date','Nom','Présence','Dîner','Personnes','Noms','Allergies','Chanson','Message'],...D.reponses.map(r=>[r.date?new Date(r.date).toLocaleString('fr-FR'):'',r.nom,r.presence,r.diner||'',r.nb,D.personnes.filter(p=>p.reponseId===r.id).map(p=>p.nom).join(', '),r.allergies,r.chanson,r.message])]);
 $('exp-plan').onclick=()=>{const rows=[['Table','Places','Chaise','Invité']];D.tables.forEach(t=>inTable(t).sort((a,b)=>a.siege-b.siege).forEach(p=>rows.push([t.nom,t.sieges,p.siege,p.nom])));D.personnes.filter(p=>!p.table).forEach(p=>rows.push(['À placer','','',p.nom]));csv('plan-de-table.csv',rows)};
 </script>
 </body>

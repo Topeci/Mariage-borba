@@ -12,7 +12,7 @@ const ADMIN_CODE = 'JP2027'; // ← votre code secret de l'Espace mariés
 
 const SS = SpreadsheetApp.getActiveSpreadsheet();
 const HEADERS = {
-  Reponses:  ['id', 'date', 'nom', 'presence', 'nb', 'allergies', 'chanson', 'message'],
+  Reponses:  ['id', 'date', 'nom', 'presence', 'nb', 'allergies', 'chanson', 'message', 'diner'],
   Personnes: ['id', 'reponseId', 'nom', 'table', 'siege'],
   Tables:    ['id', 'nom', 'sieges', 'forme', 'x', 'y', 'rot'],
   Salle:     ['cle', 'valeur']
@@ -145,7 +145,7 @@ function doPost(e) {
       if (oui && !noms.length) noms.push(nom);
       const id = uid_();
       sheet_('Reponses').appendRow([id, new Date(), nom, oui ? 'oui' : 'non', oui ? noms.length : 0,
-        clean_(b.allergies, 300), clean_(b.chanson, 200), clean_(b.message, 1000)]);
+        clean_(b.allergies, 300), clean_(b.chanson, 200), clean_(b.message, 1000), oui ? (b.diner === 'non' ? 'non' : 'oui') : '']);
       if (oui) {
         const sh = sheet_('Personnes');
         noms.forEach(n => sh.appendRow([uid_(), id, n, '', '']));
