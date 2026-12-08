@@ -574,6 +574,25 @@ section:not(.dark):not(.cdown)>.wrap:not(.paper) p{color:var(--espresso)}
 .vbox{width:min(84vw,calc(84vh * .5625))!important;height:auto!important;aspect-ratio:9/16;border-radius:3px;
   box-shadow:0 1px 0 rgba(255,255,255,.25) inset,0 2px 4px rgba(20,28,18,.25),0 22px 46px -14px rgba(20,28,18,.55)!important;overflow:hidden}
 .vbox video{border-radius:3px}
+
+/* ===== Ouverture : bords de l'enveloppe réalistes (épaisseur du papier, coins, ombres) ===== */
+.vbox{border-radius:2px!important;overflow:visible!important;
+  box-shadow:
+    0 0 0 .5px rgba(60,48,32,.35),            /* tranche du papier */
+    0 1px 1px rgba(20,28,18,.28),             /* ombre de contact */
+    0 3px 6px -1px rgba(20,28,18,.22),
+    0 14px 24px -10px rgba(20,28,18,.38),     /* ombre portée douce */
+    0 34px 60px -26px rgba(20,28,18,.5)!important}
+.vbox video,.vbox .poster{border-radius:2px}
+.vbox::after{content:"";position:absolute;inset:0;z-index:4;pointer-events:none;border-radius:2px;
+  /* lumière sur l'arête haute et gauche, ombre sur l'arête basse et droite, légère courbure du papier vers les bords */
+  box-shadow:inset 1px 1px 0 rgba(255,255,252,.55),inset -1px -1px 0 rgba(90,72,50,.22),inset 0 0 18px rgba(90,72,50,.16);
+  background:
+    linear-gradient(90deg,rgba(255,255,255,.10),transparent 6%,transparent 94%,rgba(70,55,35,.08)),
+    linear-gradient(180deg,rgba(255,255,255,.08),transparent 5%,transparent 95%,rgba(70,55,35,.10))}
+.end .vbox::after{opacity:0;transition:opacity .6s ease .4s}
+.vbox{transform:translate(-50%,-50%) rotate(-.7deg)}
+.end .vbox{transform:translate(-50%,-50%) rotate(0deg) scale(1.12)!important}
 </style>
 </head>
 <body>
